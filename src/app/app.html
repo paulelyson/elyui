@@ -10,39 +10,22 @@
     <a href="https://github.com/paulelyson/elyui" target="_blank" rel="noopener">GitHub</a>
   </p>
   <p class="page-header__note">
-    Every component below is live, paired with the exact code that renders it. This page is both
-    the demo and the visual reference — what you see is what ships.
+    Every component below is live, paired with the exact code that renders it. Each one is tagged
+    with whether it pulls in Angular Material — components are ordered from least to most reliant
+    on it, so the hand-rolled ones come first.
   </p>
   <pre class="page-header__install"><code>npm install &#64;paulelyson/elyui</code></pre>
 </header>
 
 <section class="overview">
-  <h2>Icon</h2>
-
-  <app-code-example label="Sizes" [code]="snippets.iconSizes">
-    <ely-icon name="star" size="xs" tooltip="xs" />
-    <ely-icon name="star" size="sm" tooltip="sm" />
-    <ely-icon name="star" size="md" tooltip="md" />
-    <ely-icon name="star" size="lg" tooltip="lg" />
-  </app-code-example>
-
-  <app-code-example label="Variants" [code]="snippets.iconVariants">
-    <ely-icon name="circle" variant="neutral" tooltip="neutral" />
-    <ely-icon name="info" variant="primary" tooltip="primary" />
-    <ely-icon name="bookmark" variant="accent" tooltip="accent" />
-    <ely-icon name="check_circle" variant="success" tooltip="success" />
-    <ely-icon name="warning" variant="warning" tooltip="warning" />
-    <ely-icon name="error" variant="danger" tooltip="danger" />
-  </app-code-example>
-
-  <app-code-example label="Clickable" [code]="snippets.iconClickable">
-    <ely-icon name="favorite" [clickable]="true" tooltip="clickable" />
-    <ely-icon name="lock" [clickable]="false" tooltip="not clickable" />
-  </app-code-example>
-</section>
-
-<section class="overview">
-  <h2>Badge</h2>
+  <div class="overview__head">
+    <h2>Badge</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    Hand-rolled markup and CSS — no Material modules imported. Renders an
+    <code>ely-icon</code> when you enable one, which is where Material enters indirectly.
+  </p>
 
   <app-code-example label="Sizes" [code]="snippets.badgeSizes">
     <ely-badge size="xs" variant="primary">xs</ely-badge>
@@ -72,7 +55,63 @@
 </section>
 
 <section class="overview">
-  <h2>Button</h2>
+  <div class="overview__head">
+    <h2>Segmented Control</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    Deliberately hand-rolled. An earlier version wrapped <code>MatButtonToggleGroup</code>, but its
+    internal DOM sits behind its own view-encapsulation boundary and could not be styled — so the
+    segments are now plain <code>&lt;button&gt;</code> elements with full control over markup and CSS.
+  </p>
+
+  <app-code-example label="Paper size" [code]="snippets.segmentedPaperSize">
+    <ely-segmented-control [options]="paperSizeOptions" value="A4" />
+  </app-code-example>
+
+  <app-code-example label="Orientation" [code]="snippets.segmentedOrientation">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" />
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.segmentedVariants">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="primary" />
+    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="success" />
+    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="danger" />
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.segmentedSizes">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" size="xs" />
+    <ely-segmented-control [options]="orientationOptions" value="portrait" size="lg" />
+  </app-code-example>
+
+  <app-code-example label="Border" [code]="snippets.segmentedBorder">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" />
+    <ely-segmented-control [options]="orientationOptions" value="portrait" [hasBorder]="false" />
+  </app-code-example>
+
+  <app-code-example label="Radius" [code]="snippets.segmentedRadius">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" />
+    <ely-segmented-control [options]="orientationOptions" value="portrait" [hasRadius]="false" />
+  </app-code-example>
+
+  <app-code-example label="Disabled" [code]="snippets.segmentedDisabled">
+    <ely-segmented-control [options]="orientationOptions" value="portrait" [disabled]="true" />
+  </app-code-example>
+
+  <app-code-example label="Multiple" [code]="snippets.segmentedMultiple">
+    <ely-segmented-control [options]="paperSizeOptions" [multiple]="true" [value]="['A4', 'LETTER']" />
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
+    <h2>Button</h2>
+    <span class="mat-flag mat-flag--partial">Angular Material · Tooltip only</span>
+  </div>
+  <p class="overview__note">
+    A native <code>&lt;button&gt;</code> element doing all the work. Material contributes only
+    <code>matTooltip</code> — no <code>matButton</code>, no ripple, no elevation.
+  </p>
 
   <app-code-example label="Sizes" [code]="snippets.buttonSizes">
     <ely-button size="xs" variant="primary">xs</ely-button>
@@ -163,7 +202,15 @@
 </section>
 
 <section class="overview">
-  <h2>Toggle</h2>
+  <div class="overview__head">
+    <h2>Toggle</h2>
+    <span class="mat-flag mat-flag--partial">Angular Material · Tooltip + Badge</span>
+  </div>
+  <p class="overview__note">
+    The switch itself is a hand-rolled <code>&lt;input type="checkbox"&gt;</code> with a custom
+    slider — <code>MatSlideToggle</code> is not used. Material only supplies the
+    <code>matTooltip</code> and <code>matBadge</code> decorations.
+  </p>
 
   <app-code-example label="State" [code]="snippets.toggleState">
     <ely-toggle label="off" [isChecked]="false" />
@@ -185,7 +232,46 @@
 </section>
 
 <section class="overview">
-  <h2>Snackbar</h2>
+  <div class="overview__head">
+    <h2>Icon</h2>
+    <span class="mat-flag mat-flag--yes">Angular Material · Yes</span>
+  </div>
+  <p class="overview__note">
+    Wraps <code>MatIcon</code> — Material does the ligature rendering, elyui adds the size and
+    variant scales so icons line up with every other component.
+  </p>
+
+  <app-code-example label="Sizes" [code]="snippets.iconSizes">
+    <ely-icon name="star" size="xs" tooltip="xs" />
+    <ely-icon name="star" size="sm" tooltip="sm" />
+    <ely-icon name="star" size="md" tooltip="md" />
+    <ely-icon name="star" size="lg" tooltip="lg" />
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.iconVariants">
+    <ely-icon name="circle" variant="neutral" tooltip="neutral" />
+    <ely-icon name="info" variant="primary" tooltip="primary" />
+    <ely-icon name="bookmark" variant="accent" tooltip="accent" />
+    <ely-icon name="check_circle" variant="success" tooltip="success" />
+    <ely-icon name="warning" variant="warning" tooltip="warning" />
+    <ely-icon name="error" variant="danger" tooltip="danger" />
+  </app-code-example>
+
+  <app-code-example label="Clickable" [code]="snippets.iconClickable">
+    <ely-icon name="favorite" [clickable]="true" tooltip="clickable" />
+    <ely-icon name="lock" [clickable]="false" tooltip="not clickable" />
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
+    <h2>Snackbar</h2>
+    <span class="mat-flag mat-flag--yes">Angular Material · Yes</span>
+  </div>
+  <p class="overview__note">
+    Built on <code>MatSnackBar</code>, which provides the CDK overlay and positioning. elyui
+    replaces the surface styling and collapses the API down to a single service call.
+  </p>
 
   <app-code-example label="Variants" [code]="snippets.snackbarVariants">
     <ely-button appearance="tonal" variant="primary" (btnclicked)="showSnackbar('primary')">primary</ely-button>
@@ -197,47 +283,6 @@
   <app-code-example label="Border" [code]="snippets.snackbarBorder">
     <ely-button appearance="tonal" variant="primary" (btnclicked)="showSnackbar('primary', true)">bordered</ely-button>
     <ely-button appearance="tonal" variant="primary" (btnclicked)="showSnackbar('primary', false)">seamless</ely-button>
-  </app-code-example>
-</section>
-
-<section class="overview">
-  <h2>Segmented Control</h2>
-
-  <app-code-example label="Paper size" [code]="snippets.segmentedPaperSize">
-    <ely-segmented-control [options]="paperSizeOptions" value="A4" />
-  </app-code-example>
-
-  <app-code-example label="Orientation" [code]="snippets.segmentedOrientation">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" />
-  </app-code-example>
-
-  <app-code-example label="Variants" [code]="snippets.segmentedVariants">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="primary" />
-    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="success" />
-    <ely-segmented-control [options]="orientationOptions" value="portrait" variant="danger" />
-  </app-code-example>
-
-  <app-code-example label="Sizes" [code]="snippets.segmentedSizes">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" size="xs" />
-    <ely-segmented-control [options]="orientationOptions" value="portrait" size="lg" />
-  </app-code-example>
-
-  <app-code-example label="Border" [code]="snippets.segmentedBorder">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" />
-    <ely-segmented-control [options]="orientationOptions" value="portrait" [hasBorder]="false" />
-  </app-code-example>
-
-  <app-code-example label="Radius" [code]="snippets.segmentedRadius">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" />
-    <ely-segmented-control [options]="orientationOptions" value="portrait" [hasRadius]="false" />
-  </app-code-example>
-
-  <app-code-example label="Disabled" [code]="snippets.segmentedDisabled">
-    <ely-segmented-control [options]="orientationOptions" value="portrait" [disabled]="true" />
-  </app-code-example>
-
-  <app-code-example label="Multiple" [code]="snippets.segmentedMultiple">
-    <ely-segmented-control [options]="paperSizeOptions" [multiple]="true" [value]="['A4', 'LETTER']" />
   </app-code-example>
 </section>
 
