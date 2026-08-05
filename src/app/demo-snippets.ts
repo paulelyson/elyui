@@ -22,6 +22,16 @@ export const SNIPPETS = {
   iconClickable: `<ely-icon name="favorite" [clickable]="true" tooltip="clickable" />
 <ely-icon name="lock" [clickable]="false" tooltip="not clickable" />`,
 
+  iconEvents: `<!-- Use (iconclicked), not (click).
+     It emits the icon's own "name", so one handler can serve many icons. -->
+<ely-icon name="favorite" (iconclicked)="onIcon($event)" />
+<ely-icon name="delete" (iconclicked)="onIcon($event)" />
+
+// In your component:
+onIcon(name: string): void {
+  console.log(name); // 'favorite' | 'delete'
+}`,
+
   // ── Badge ─────────────────────────────────────────────────────────────
   badgeSizes: `<ely-badge size="xs" variant="primary">xs</ely-badge>
 <ely-badge size="sm" variant="primary">sm</ely-badge>
@@ -40,6 +50,18 @@ export const SNIPPETS = {
 
   badgeBorder: `<ely-badge variant="primary">bordered</ely-badge>
 <ely-badge variant="primary" [hasBorder]="false">seamless</ely-badge>`,
+
+  badgeEvents: `<!-- (closed) fires when the close icon is clicked.
+     It only renders when [hasCloseIcon] is true. -->
+<ely-badge variant="danger" [hasCloseIcon]="true" (closed)="onDismiss()">
+  dismiss me
+</ely-badge>
+
+// In your component:
+onDismiss(): void {
+  // Badge does not remove itself — you decide what happens.
+  this.visible = false;
+}`,
 
   // ── Button ────────────────────────────────────────────────────────────
   buttonSizes: `<ely-button size="xs" variant="primary">xs</ely-button>
@@ -105,6 +127,16 @@ export const SNIPPETS = {
   buttonDisabled: `<ely-button appearance="filled" variant="primary" [disabled]="true">disabled</ely-button>
 <ely-button appearance="outlined" variant="primary" [disabled]="true">disabled</ely-button>`,
 
+  buttonEvents: `<!-- Use (btnclicked), not (click).
+     It emits the "action" input, so one handler can serve many buttons. -->
+<ely-button action="save" (btnclicked)="onAction($event)">Save</ely-button>
+<ely-button action="delete" variant="danger" (btnclicked)="onAction($event)">Delete</ely-button>
+
+// In your component:
+onAction(action: string): void {
+  console.log(action); // 'save' | 'delete'
+}`,
+
   // ── Toggle ────────────────────────────────────────────────────────────
   toggleState: `<ely-toggle label="off" [isChecked]="false" />
 <ely-toggle label="on" [isChecked]="true" />`,
@@ -115,6 +147,14 @@ export const SNIPPETS = {
 
   toggleFocusGlow: `<ely-toggle label="glow" [isChecked]="true" />
 <ely-toggle label="no glow" [isChecked]="true" [hasFocusGlow]="false" />`,
+
+  toggleEvents: `<!-- (toggle) emits the NEW checked state as a boolean. -->
+<ely-toggle label="notifications" [isChecked]="enabled" (toggle)="onToggle($event)" />
+
+// In your component:
+onToggle(checked: boolean): void {
+  this.enabled = checked;
+}`,
 
   // ── Snackbar ──────────────────────────────────────────────────────────
   snackbarVariants: `// Inject the service, then open a snackbar imperatively.
@@ -175,4 +215,26 @@ orientationOptions: SegmentedControlOption[] = [
   [options]="paperSizeOptions"
   [multiple]="true"
   [value]="['A4', 'LETTER']" />`,
+
+  segmentedEvents: `<!-- (valueChange) emits the selected value.
+     With [multiple]="true" the payload is a string[] instead of a string. -->
+<ely-segmented-control
+  [options]="orientationOptions"
+  value="portrait"
+  (valueChange)="onOrientation($event)" />
+
+// In your component:
+onOrientation(value: string | string[]): void {
+  console.log(value); // 'portrait' | 'landscape'
+}`,
+
+  snackbarEvents: `// Snackbar has no @Output() — it is opened imperatively and
+// dismisses itself after \`duration\` ms (default 10000), or when the
+// user clicks its close icon. There is no event to subscribe to.
+this.snackbarService.openSnackbar({
+  type: 'success',
+  message: ['Saved.'],
+  icon: 'check',
+  duration: 4000,
+});`,
 } as const;

@@ -121,6 +121,15 @@
   color: var(--color-text-gray-light);
 }
 
+.event-log {
+  padding: 3px 10px;
+  border: 1px dashed var(--color-border-gray-idle);
+  border-radius: var(--border-radius-xs);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-gray-light);
+}
+
 .overview__note code {
   padding: 1px 5px;
   border-radius: var(--border-radius-xs);

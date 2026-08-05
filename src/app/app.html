@@ -52,6 +52,13 @@
     <ely-badge variant="primary">bordered</ely-badge>
     <ely-badge variant="primary" [hasBorder]="false">seamless</ely-badge>
   </app-code-example>
+
+  <app-code-example label="Events — (closed)" [code]="snippets.badgeEvents">
+    <ely-badge variant="danger" [hasCloseIcon]="true" (closed)="onEvent('badge', 'closed', $event)">
+      dismiss me
+    </ely-badge>
+    <span class="event-log">{{ eventLog['badge'] || 'click the × to emit' }}</span>
+  </app-code-example>
 </section>
 
 <section class="overview">
@@ -100,6 +107,14 @@
 
   <app-code-example label="Multiple" [code]="snippets.segmentedMultiple">
     <ely-segmented-control [options]="paperSizeOptions" [multiple]="true" [value]="['A4', 'LETTER']" />
+  </app-code-example>
+
+  <app-code-example label="Events — (valueChange)" [code]="snippets.segmentedEvents">
+    <ely-segmented-control
+      [options]="orientationOptions"
+      value="portrait"
+      (valueChange)="onEvent('segmented', 'valueChange', $event)" />
+    <span class="event-log">{{ eventLog['segmented'] || 'pick a segment to emit' }}</span>
   </app-code-example>
 </section>
 
@@ -199,6 +214,20 @@
     <ely-button appearance="filled" variant="primary" [disabled]="true">disabled</ely-button>
     <ely-button appearance="outlined" variant="primary" [disabled]="true">disabled</ely-button>
   </app-code-example>
+
+  <app-code-example label="Events — (btnclicked)" [code]="snippets.buttonEvents">
+    <ely-button
+      appearance="tonal"
+      variant="primary"
+      action="save"
+      (btnclicked)="onEvent('button', 'btnclicked', $event)">Save</ely-button>
+    <ely-button
+      appearance="tonal"
+      variant="danger"
+      action="delete"
+      (btnclicked)="onEvent('button', 'btnclicked', $event)">Delete</ely-button>
+    <span class="event-log">{{ eventLog['button'] || 'click a button to emit' }}</span>
+  </app-code-example>
 </section>
 
 <section class="overview">
@@ -228,6 +257,11 @@
   <app-code-example label="Focus glow" [code]="snippets.toggleFocusGlow">
     <ely-toggle label="glow" [isChecked]="true" />
     <ely-toggle label="no glow" [isChecked]="true" [hasFocusGlow]="false" />
+  </app-code-example>
+
+  <app-code-example label="Events — (toggle)" [code]="snippets.toggleEvents">
+    <ely-toggle label="notifications" (toggle)="onEvent('toggle', 'toggle', $event)" />
+    <span class="event-log">{{ eventLog['toggle'] || 'flip the switch to emit' }}</span>
   </app-code-example>
 </section>
 
@@ -261,6 +295,12 @@
     <ely-icon name="favorite" [clickable]="true" tooltip="clickable" />
     <ely-icon name="lock" [clickable]="false" tooltip="not clickable" />
   </app-code-example>
+
+  <app-code-example label="Events — (iconclicked)" [code]="snippets.iconEvents">
+    <ely-icon name="favorite" variant="danger" (iconclicked)="onEvent('icon', 'iconclicked', $event)" />
+    <ely-icon name="delete" variant="neutral" (iconclicked)="onEvent('icon', 'iconclicked', $event)" />
+    <span class="event-log">{{ eventLog['icon'] || 'click an icon to emit' }}</span>
+  </app-code-example>
 </section>
 
 <section class="overview">
@@ -283,6 +323,10 @@
   <app-code-example label="Border" [code]="snippets.snackbarBorder">
     <ely-button appearance="tonal" variant="primary" (btnclicked)="showSnackbar('primary', true)">bordered</ely-button>
     <ely-button appearance="tonal" variant="primary" (btnclicked)="showSnackbar('primary', false)">seamless</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Events — none" [code]="snippets.snackbarEvents">
+    <span class="event-log">Snackbar exposes no &#64;Output() — it self-dismisses.</span>
   </app-code-example>
 </section>
 

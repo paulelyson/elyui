@@ -35,7 +35,15 @@ export class App {
     { value: 'landscape', label: 'Landscape', icon: 'crop_landscape' },
   ];
 
+  /** Last emitted event per component, keyed by component name. */
+  protected eventLog: Record<string, string> = {};
+
   constructor(private snackbarService: SnackbarService) {}
+
+  onEvent(component: string, name: string, payload: unknown): void {
+    const value = payload === undefined ? 'undefined' : JSON.stringify(payload);
+    this.eventLog[component] = `${name} → ${value}`;
+  }
 
   showSnackbar(type: ISnackBarConfig['type'], hasBorder: boolean = true): void {
     this.snackbarService.openSnackbar({
