@@ -293,9 +293,34 @@ Text colors additionally expose three standalone tokens instead of a `gray` vari
 
 The full token list is short and readable — worth skimming [`styles/elyui.css`](./styles/elyui.css) directly.
 
+## Field width and layout
+
+Form-field components (currently `Textarea`) are **fluid by default** — the host is `display: block`, so a field fills whatever container you put it in. No wrapper div needed:
+
+```html
+<ely-textarea label="Remarks" />
+```
+
+To shrink it to its content, use `width="auto"`. For an exact width, set one on the host from your own stylesheet:
+
+```css
+ely-textarea.quantity { width: 220px; }
+```
+
+**The parent decides the rest.** This is worth knowing up front, because a field's behavior changes with its container:
+
+| Parent | What happens | How to control it |
+| --- | --- | --- |
+| `display: block` (a plain `div`, a `form`) | fills the full width | set `width` on the host |
+| `display: flex` (row) | sizes to content | `flex: 1` to grow — add `min-width: 0` so it can shrink below its content width |
+| `display: grid` | fills its cell | `grid-column: 1 / -1` to span columns |
+| flex/grid with `align-items: center` | **shrink-wraps** — a common surprise | use `align-items: stretch` |
+
+Fields set `box-sizing: border-box` on themselves, so padding and borders never push them past the width you gave them — you don't need a global reset for this to work.
+
 ## Components
 
-`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl`
+`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `Textarea`
 
 Most accept:
 

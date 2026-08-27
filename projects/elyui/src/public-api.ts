@@ -9,6 +9,7 @@ export * from './lib/components/button/button';
 export * from './lib/components/toggle/toggle';
 export * from './lib/components/snackbar/snackbar';
 export * from './lib/components/segmented-control/segmented-control';
+export * from './lib/components/textarea/textarea';
 
 // Services
 export * from './lib/services/snackbar.service';
@@ -17,3 +18,4 @@ export * from './lib/services/snackbar.service';
 export * from './lib/models/ui/common-config.model';
 export * from './lib/models/ui/button-config.model';
 export * from './lib/models/ui/segmented-control.model';
+export * from './lib/models/ui/field-config.model';

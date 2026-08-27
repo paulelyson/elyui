@@ -120,6 +120,88 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Textarea</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A plain <code>&lt;textarea&gt;</code> implementing <code>ControlValueAccessor</code>, so it works
+    with <code>[(ngModel)]</code> and <code>[formControl]</code> — no <code>mat-form-field</code>
+    wrapper. Fluid by default: it fills whatever container you put it in.
+  </p>
+
+  <app-code-example label="Sizes" [code]="snippets.textareaSizes" [stack]="true">
+    <ely-textarea label="Extra small" size="xs" placeholder="xs" />
+    <ely-textarea label="Small" size="sm" placeholder="sm" />
+    <ely-textarea label="Medium" size="md" placeholder="md" />
+    <ely-textarea label="Large" size="lg" placeholder="lg" />
+  </app-code-example>
+
+  <app-code-example label="Variants (focus ring)" [code]="snippets.textareaVariants" [stack]="true">
+    <ely-textarea label="Neutral" variant="neutral" />
+    <ely-textarea label="Primary" variant="primary" />
+    <ely-textarea label="Danger" variant="danger" />
+  </app-code-example>
+
+  <app-code-example label="Label and tag" [code]="snippets.textareaLabel" [stack]="true">
+    <ely-textarea label="Remarks" tag="(Optional)" placeholder="Add a note..." />
+    <ely-textarea placeholder="No label at all" />
+  </app-code-example>
+
+  <app-code-example label="Border and radius" [code]="snippets.textareaBorder" [stack]="true">
+    <ely-textarea label="Bordered" />
+    <ely-textarea label="Seamless" [hasBorder]="false" />
+    <ely-textarea label="Square" [hasRadius]="false" />
+  </app-code-example>
+
+  <app-code-example label="States" [code]="snippets.textareaStates" [stack]="true">
+    <ely-textarea label="Disabled" [disabled]="true" value="Cannot edit" />
+    <ely-textarea label="Readonly" [readonly]="true" value="Can select, cannot edit" />
+    <ely-textarea label="Taller" [rows]="6" />
+  </app-code-example>
+
+  <app-code-example label="Width" [code]="snippets.textareaWidth" [stack]="true">
+    <ely-textarea label="Fluid (default)" />
+    <ely-textarea label="Auto" width="auto" />
+    <ely-textarea label="Pinned" class="demo-narrow" />
+  </app-code-example>
+
+  <app-code-example label="Layout — parent decides" [code]="snippets.textareaLayout" [stack]="true">
+    <div class="demo-layout">
+      <div class="demo-layout__block">
+        <ely-textarea label="Block parent — fills" [rows]="2" />
+      </div>
+      <div class="demo-layout__flex">
+        <ely-textarea label="flex: 1" [rows]="2" />
+        <ely-textarea label="flex: 1" [rows]="2" />
+      </div>
+      <div class="demo-layout__grid">
+        <ely-textarea label="Grid cell" [rows]="2" />
+        <ely-textarea label="Spans both" class="demo-span" [rows]="2" />
+      </div>
+    </div>
+  </app-code-example>
+
+  <app-code-example label="Binding — [(ngModel)]" [code]="snippets.textareaNgModel" [stack]="true">
+    <ely-textarea label="Remarks" [(ngModel)]="remarks" />
+    <span class="event-log">{{ remarks || 'type to bind' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Binding — [formControl]" [code]="snippets.textareaFormControl" [stack]="true">
+    <ely-textarea label="Remarks" [formControl]="remarksControl" />
+    <span class="event-log">
+      {{ remarksControl.value || 'type to bind' }} ·
+      {{ remarksControl.touched ? 'touched' : 'untouched' }}
+    </span>
+  </app-code-example>
+
+  <app-code-example label="Binding — (valueChange)" [code]="snippets.textareaValueChange" [stack]="true">
+    <ely-textarea label="Remarks" [value]="note" (valueChange)="onNote($event)" />
+    <span class="event-log">{{ note || 'type to emit' }}</span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Button</h2>
     <span class="mat-flag mat-flag--partial">Angular Material · Tooltip only</span>
   </div>

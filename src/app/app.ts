@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import {
   Icon,
@@ -6,6 +7,7 @@ import {
   Button,
   Toggle,
   SegmentedControl,
+  Textarea,
   ISnackBarConfig,
   SnackbarService,
   SegmentedControlOption,
@@ -15,7 +17,18 @@ import { SNIPPETS } from './demo-snippets';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Icon, Badge, Button, Toggle, SegmentedControl, CodeExample],
+  imports: [
+    RouterOutlet,
+    FormsModule,
+    ReactiveFormsModule,
+    Icon,
+    Badge,
+    Button,
+    Toggle,
+    SegmentedControl,
+    Textarea,
+    CodeExample,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -38,11 +51,20 @@ export class App {
   /** Last emitted event per component, keyed by component name. */
   protected eventLog: Record<string, string> = {};
 
+  // Textarea binding demos — one per supported approach.
+  protected remarks: string = '';
+  protected readonly remarksControl: FormControl<string | null> = new FormControl('');
+  protected note: string = '';
+
   constructor(private snackbarService: SnackbarService) {}
 
   onEvent(component: string, name: string, payload: unknown): void {
     const value = payload === undefined ? 'undefined' : JSON.stringify(payload);
     this.eventLog[component] = `${name} → ${value}`;
+  }
+
+  onNote(value: string): void {
+    this.note = value;
   }
 
   showSnackbar(type: ISnackBarConfig['type'], hasBorder: boolean = true): void {

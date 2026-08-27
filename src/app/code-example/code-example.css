@@ -59,3 +59,10 @@
   gap: 1rem;
   padding: 1.25rem 0.875rem;
 }
+
+/* Fluid components need a stretching column, not a centred row. */
+.example__render--stack {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}

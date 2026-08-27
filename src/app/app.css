@@ -121,6 +121,39 @@
   color: var(--color-text-gray-light);
 }
 
+/* Demo helpers for the Textarea width/layout examples. These live here rather
+   than in the library — they show what a CONSUMER writes to control width. */
+.demo-narrow {
+  width: 220px;
+}
+
+.demo-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.demo-layout__flex {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.demo-layout__flex > ely-textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-layout__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.demo-span {
+  grid-column: 1 / -1;
+}
+
 .event-log {
   padding: 3px 10px;
   border: 1px dashed var(--color-border-gray-idle);

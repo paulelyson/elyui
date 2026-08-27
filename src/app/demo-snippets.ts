@@ -6,6 +6,80 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Textarea ──────────────────────────────────────────────────────────
+  textareaSizes: `<ely-textarea label="Extra small" size="xs" placeholder="xs" />
+<ely-textarea label="Small" size="sm" placeholder="sm" />
+<ely-textarea label="Medium" size="md" placeholder="md" />
+<ely-textarea label="Large" size="lg" placeholder="lg" />`,
+
+  textareaVariants: `<!-- variant colours the focus ring. -->
+<ely-textarea label="Neutral" variant="neutral" />
+<ely-textarea label="Primary" variant="primary" />
+<ely-textarea label="Danger" variant="danger" />`,
+
+  textareaLabel: `<!-- label and tag are both optional; omit them for a bare field. -->
+<ely-textarea label="Remarks" tag="(Optional)" placeholder="Add a note..." />
+<ely-textarea placeholder="No label at all" />`,
+
+  textareaBorder: `<ely-textarea label="Bordered" />
+<ely-textarea label="Seamless" [hasBorder]="false" />
+<ely-textarea label="Square" [hasRadius]="false" />`,
+
+  textareaStates: `<ely-textarea label="Disabled" [disabled]="true" value="Cannot edit" />
+<ely-textarea label="Readonly" [readonly]="true" value="Can select, cannot edit" />
+<ely-textarea label="Taller" [rows]="6" />`,
+
+  textareaWidth: `<!-- Fluid by default: the field fills its parent. -->
+<ely-textarea label="Fluid (default)" />
+
+<!-- width="auto" shrinks to content. -->
+<ely-textarea label="Auto" width="auto" />
+
+<!-- For an exact width, set it on the host from your own stylesheet:
+     ely-textarea.narrow { width: 220px; } -->
+<ely-textarea label="Pinned" class="narrow" />`,
+
+  textareaLayout: `<!-- Block parent — fills the width. -->
+<div>
+  <ely-textarea label="Fills the parent" />
+</div>
+
+<!-- Flex row — sizes to content, so add flex:1 to grow.
+     min-width:0 lets it shrink below its content width. -->
+<div style="display:flex; gap:1rem; align-items:stretch">
+  <ely-textarea label="flex: 1" style="flex:1; min-width:0" />
+  <ely-textarea label="flex: 1" style="flex:1; min-width:0" />
+</div>
+
+<!-- Grid — fills its cell. Span with grid-column. -->
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem">
+  <ely-textarea label="Cell one" />
+  <ely-textarea label="Spans both" style="grid-column:1 / -1" />
+</div>`,
+
+  textareaNgModel: `<ely-textarea label="Remarks" [(ngModel)]="remarks" />
+<p>{{ remarks }}</p>
+
+// In your component:
+remarks: string = '';`,
+
+  textareaFormControl: `<ely-textarea label="Remarks" [formControl]="remarksControl" />
+<p>{{ remarksControl.value }}</p>
+
+// In your component:
+remarksControl = new FormControl('');
+
+// Blur the field and it becomes ng-touched, so
+// "show the error only after blur" validation works.`,
+
+  textareaValueChange: `<!-- No form needed — plain [value] plus (valueChange). -->
+<ely-textarea label="Remarks" [value]="note" (valueChange)="onNote($event)" />
+
+// In your component:
+onNote(value: string): void {
+  this.note = value;
+}`,
+
   // ── Icon ──────────────────────────────────────────────────────────────
   iconSizes: `<ely-icon name="star" size="xs" tooltip="xs" />
 <ely-icon name="star" size="sm" tooltip="sm" />

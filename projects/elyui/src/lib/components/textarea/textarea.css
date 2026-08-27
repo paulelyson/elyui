@@ -1,0 +1,153 @@
+/*
+ * The host is styled deliberately. An Angular component's host element is an
+ * unknown tag to the browser, so it defaults to `display: inline` — and CSS
+ * `width` has no effect on inline elements. Without the rule below a consumer
+ * could not size this field at all, and the control's own `width: 100%` would
+ * have no definite width to resolve against.
+ *
+ * `box-sizing` is set explicitly on both the host and the control because the
+ * library cannot assume the consuming app ships a reset. Without it,
+ * `width: 100%` plus padding plus border overflows the parent.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+/*
+ * width="auto" — shrink to content instead of filling the parent.
+ *
+ * Uses `width: fit-content` rather than `display: inline-block` on purpose:
+ * flex and grid items are "blockified" by the spec, so an inline-block host
+ * would compute back to `block` and silently fill the parent anyway. Sizing
+ * via `width` survives every parent layout. The control drops to `auto` so it
+ * takes its intrinsic `cols` width instead of 100% of a shrink-wrapped host.
+ */
+:host(.width-auto) {
+  width: fit-content;
+}
+
+:host(.width-auto) .field__control {
+  width: auto;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+.field__control {
+  box-sizing: border-box;
+  width: 100%;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  background: var(--color-bg-gray-idle);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-gray-idle);
+  outline: none;
+  resize: vertical;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control::placeholder {
+  color: var(--color-text-gray-light);
+}
+
+/* ================================
+  Sizes
+  ================================ */
+.field__control.xs {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.field__control.sm {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.field__control.md {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+  border-radius: var(--border-radius-md);
+}
+
+.field__control.lg {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__control.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__control.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__control.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__control.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__control.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__control.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+.field__control:focus {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States
+  ================================ */
+.field__control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field__control[readonly] {
+  background: transparent;
+  cursor: default;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie —
+  both are two-class selectors, so source order decides.
+  ================================ */
+.field__control.borderless {
+  border-color: transparent;
+}
+
+.field__control.borderless:focus {
+  border-color: var(--field-accent);
+}
+
+.field__control.radiusless {
+  border-radius: 0;
+}

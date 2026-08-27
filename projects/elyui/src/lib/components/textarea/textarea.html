@@ -1,0 +1,25 @@
+@if (label || tag) {
+  <label class="field__label" [attr.for]="id">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </label>
+}
+
+<textarea
+  class="field__control"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.radiusless]="!hasRadius"
+  [id]="id"
+  [rows]="rows"
+  [value]="value"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [readonly]="readonly"
+  (input)="onInput($any($event.target).value)"
+  (blur)="onBlur()"
+></textarea>
