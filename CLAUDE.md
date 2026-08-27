@@ -87,6 +87,12 @@ When enhancement or new code IS requested, match my existing coding style. Consi
 - Do not add new features to components while copying them.
 - Do not modify `projects/elyui/styles/elyui.css` (the shipped theme) unless the task requires it.
 - Do not run `npm publish` or any registry-publishing command. Ever. That is manual.
+  The step-by-step procedure lives in the root `README.md` under **"Publishing to npm"** — reference
+  it when I ask how to publish, and keep it updated when the process changes. You may prepare a
+  release (bump `projects/elyui/package.json`, update docs) and tell me the commands; I run them.
+  Two recurring traps worth restating whenever a publish comes up: `dist/elyui/package.json` is a
+  *generated* copy, so a version bump does nothing until `npm run build:lib` re-runs; and a `.tgz`
+  left in `dist/elyui/` by `npm pack` gets bundled into the next publish.
 - Your job is to update the codebase ONLY.
 - NEVER run the app, tests, or any shell commands to verify changes.
   I (the developer) handle all testing manually.

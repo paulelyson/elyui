@@ -35,7 +35,7 @@ elyui/
 
 ## Status
 
-Pre-1.0, live on npm. Components are migrated one at a time; the first set (Icon, Badge, Button, Toggle, Snackbar, SegmentedControl) is published. Form controls are next.
+Pre-1.0, live on npm. Components are migrated one at a time. Published: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl. Migrated but not yet published: Textarea. The remaining form controls (input, dropdown, autocomplete, datepicker, tab) are next.
 
 ## Development
 
@@ -51,7 +51,90 @@ npm run pack:lib    # build + npm pack the library into a local tarball
 npm test            # run demo app unit tests (Vitest)
 ```
 
-Publishing (`npm publish` from `dist/elyui`) is manual — never run automatically.
+Publishing is manual and never automated — see below.
+
+## Publishing to npm
+
+Publishing is a deliberate, manual act. Nothing in CI publishes, and no script wraps `npm publish`
+on purpose — the steps below have real traps in them.
+
+### 1. Pre-flight
+
+- **Remove any debug code from `projects/elyui/src/`.** Anything there ships. A stray `console.log`
+  will fire in every consumer's browser.
+- **Delete any `*.tgz` left in `dist/elyui/`.** `npm run pack:lib` drops a tarball there, and the
+  next `npm publish` will happily bundle it *into* the package. Version `0.1.0` shipped 14.6 kB of
+  itself this way. A fresh `build:lib` clears it, which is why step 3 comes after step 2.
+- **Run a production build of the demo:** `npm run build:demo`. It uses a different configuration
+  than `npm start` and catches things dev mode won't — this is how the missing
+  `@angular/animations` dependency was found.
+
+### 2. Bump the version
+
+Edit `version` in **`projects/elyui/package.json`** — the library manifest, not the root one. The
+root `package.json` is `"private": true` and its version is meaningless.
+
+npm will **not** let you republish a version that already exists, and the README shown on npmjs.com
+only updates when a new version is published. A docs-only change still needs a bump.
+
+### 3. Build
+
+```bash
+npm run build:lib
+```
+
+This regenerates `dist/elyui/` from source, including a fresh copy of the manifest. **Editing
+`projects/elyui/package.json` without rebuilding does nothing** — `npm publish` reads
+`dist/elyui/package.json`, which is a generated copy.
+
+### 4. Publish
+
+```bash
+cd dist/elyui
+npm publish
+```
+
+Add `--access=public` **only on the very first publish** of a scoped package; scoped packages
+default to private, and npm remembers the setting afterwards.
+
+### 5. Verify
+
+- The publish output lists the tarball contents — scan it. `README.md` should look like the right
+  size, and there should be no `.tgz` in the file list.
+- `npm view @paulelyson/elyui version` confirms what the registry actually has.
+- **The npmjs.com package page is CDN-cached and lags by minutes.** The registry is the source of
+  truth; a stale web page is not a failed publish.
+
+### Authentication and 2FA
+
+npm requires 2FA to publish, and **has dropped authenticator-app (TOTP) support** — the only option
+is a WebAuthn "security key." That name is misleading: on Windows, **Windows Hello counts** (PIN,
+fingerprint, or face). No physical USB key needed.
+
+Set it up once at *npmjs.com → Account Settings → Two-Factor Authentication → Add security key*.
+Publishing then opens a browser prompt.
+
+To skip the prompt on every publish, create a **granular access token** scoped to the package with
+*"Bypass two-factor authentication for write actions"* enabled, then:
+
+```bash
+npm config set //registry.npmjs.org/:_authToken=<token>
+```
+
+### Publishing is separate from the demo
+
+`npm publish` ships the package; `git push` redeploys the [demo](#demo-deployment). They are
+independent, and the demo builds from source rather than from the published package — so the live
+demo can be ahead of what's on npm.
+
+If the README references something only visible on the demo site, deploy first, then publish.
+
+### Pushing workflow files
+
+If `git push` is rejected with *"refusing to allow a Personal Access Token to create or update
+workflow"*, your token is missing the **`workflow`** scope. Regenerate it with that scope, then
+clear the cached credential (Windows: *Credential Manager → Windows Credentials →
+`git:https://github.com`*), or git will keep reusing the old one.
 
 ## Demo deployment
 
