@@ -57,6 +57,15 @@ Example flow:
 - Me: "Next, copy the card component."
 - You: copy card component → summarize → **wait**.
 
+### Deferred defects go in `docs/known-issues.md`
+
+When you find a real defect that I decide not to fix right now, record it in `docs/known-issues.md`
+— not in a plan file, not only in the conversation. That file is committed and is the single source
+of truth for deferred work. Include what's wrong, why it matters to a consumer, how to reproduce it,
+and the intended fix. When something is fixed, delete its entry rather than marking it done.
+
+Check that file before proposing a release, and tell me if anything in it blocks publishing.
+
 ### Source-quality classification (added after v0.1.0 shipped)
 
 The "copy as-is, no enhancement" rule assumes the source component is *good*. Several remaining source components are stubs, carry bugs, or have completely empty `.css` files — for those, strict copying would import defects into a **published** package.
