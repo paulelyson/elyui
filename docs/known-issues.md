@@ -38,27 +38,7 @@ is what makes it worth writing down.
 
 ---
 
-## 2. Debug `console.log` in library source
-
-**Severity:** high (ships to consumers) · **Component:** `Textarea` · **Status:** must fix before next publish
-
-`projects/elyui/src/lib/components/textarea/textarea.ts` contains:
-
-```ts
-onBlur(): void {
-  console.log('Textarea onBlur called');
-  this.onTouched();
-}
-```
-
-Added while investigating issue #1. This is **library source**, not demo code, so it ships to npm and
-will fire in every consumer's console on every blur.
-
-**Fix:** delete the line. Blocked only on issue #1 no longer needing it.
-
----
-
-## 3. `Badge.closed` is typed as emitting a string but emits nothing
+## 2. `Badge.closed` is typed as emitting a string but emits nothing
 
 **Severity:** medium · **Component:** `Badge` · **Status:** ready to fix
 
@@ -81,7 +61,7 @@ so making the payload meaningful would mean adding one — a larger change, and 
 
 ---
 
-## 4. `Button` imports `MatIconModule` but never uses it
+## 3. `Button` imports `MatIconModule` but never uses it
 
 **Severity:** low · **Component:** `Button` · **Status:** ready to fix
 
@@ -95,7 +75,7 @@ spirit, wrong in the imports array.
 
 ---
 
-## 5. `snackbar.css` references an undefined token
+## 4. `snackbar.css` references an undefined token
 
 **Severity:** low · **Component:** `Snackbar` · **Status:** ready to fix
 
@@ -110,6 +90,7 @@ genuinely extend. Prefer the former unless another component needs `xl`.
 
 ## Grouping for a release
 
-Issues **3, 4, and 5** are small, independent, and ready — they would ride together in a single
-patch release. Issue **2** must be resolved before *any* publish. Issue **1** is untriaged and
-should not block a release.
+Issues **2, 3, and 4** are small, independent, and ready — they would ride together in a single
+patch release. Issue **1** is untriaged and should not block a release.
+
+Nothing here currently blocks publishing.

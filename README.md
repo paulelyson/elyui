@@ -58,6 +58,17 @@ Publishing is manual and never automated — see below.
 Publishing is a deliberate, manual act. Nothing in CI publishes, and no script wraps `npm publish`
 on purpose — the steps below have real traps in them.
 
+### 0. Log in (once per machine)
+
+```bash
+npm whoami          # prints your username if already authenticated
+npm login           # if not
+```
+
+Do this **before** anything else. An unauthenticated publish fails with a
+[confusingly wrong error](#e404--not-found---put) — npm reports `E404 Not Found`, not "please log
+in".
+
 ### 1. Pre-flight
 
 - **Remove any debug code from `projects/elyui/src/`.** Anything there ships. A stray `console.log`
@@ -74,8 +85,29 @@ on purpose — the steps below have real traps in them.
 Edit `version` in **`projects/elyui/package.json`** — the library manifest, not the root one. The
 root `package.json` is `"private": true` and its version is meaningless.
 
-npm will **not** let you republish a version that already exists, and the README shown on npmjs.com
-only updates when a new version is published. A docs-only change still needs a bump.
+**Every publish needs a new version.** npm versions are immutable: once `0.1.3` exists it can never
+be replaced, only superseded. Attempting it fails with
+[`E403 ... cannot publish over`](#e403--you-cannot-publish-over-the-previously-published-versions).
+This applies to docs-only changes too — the README on npmjs.com is read from the published tarball,
+so a typo fix still costs a version number.
+
+#### Which number to bump
+
+While the library is pre-1.0 (`0.x.y`), the practical convention is:
+
+| Change | Bump | Example |
+| --- | --- | --- |
+| Bug fix, docs, internal cleanup — nothing new in the public API | **patch** `0.1.3 → 0.1.4` | fixing `Badge.closed`'s type |
+| New component, new input/output, new exported type — additive, nothing breaks | **minor** `0.1.4 → 0.2.0` | adding `Textarea` |
+| Renamed or removed an input, changed a default, changed rendered markup enough to break layouts | **minor** `0.2.0 → 0.3.0` | renaming `hasBorder` |
+
+The last row is the pre-1.0 quirk worth knowing: **there is no way to signal a breaking change in
+`0.x`**, because the major slot is already `0`. Semver treats the whole `0.x` range as unstable, and
+tools like `^0.2.0` will *not* auto-upgrade to `0.3.0` — so a minor bump is the strongest signal
+available. That's the trade for staying pre-1.0, and it's why the published README tells people to
+pin the version if churn bothers them.
+
+Once the API settles, go to `1.0.0` and the normal major/minor/patch rules apply.
 
 ### 3. Build
 
@@ -128,6 +160,60 @@ independent, and the demo builds from source rather than from the published pack
 demo can be ahead of what's on npm.
 
 If the README references something only visible on the demo site, deploy first, then publish.
+
+### Troubleshooting
+
+npm's publish errors are frequently misleading — the code rarely names the real cause. These are the
+ones this project has actually hit.
+
+#### `E404` — `Not Found - PUT`
+
+```
+npm error code E404
+npm error 404 Not Found - PUT https://registry.npmjs.org/<name> - Not found
+```
+
+**Almost always: you are not logged in.** npm returns `404` rather than `401` for unauthenticated
+publishes, deliberately — it refuses to confirm whether a package exists to someone who hasn't
+authenticated. The message is about *your permission to see it*, not about the package missing.
+
+Run `npm whoami`. If it errors, `npm login` and retry.
+
+If you *are* logged in, then the name in `dist/elyui/package.json` is wrong, or it's a scoped package
+under a scope you don't own.
+
+#### `E403` — `You cannot publish over the previously published versions`
+
+```
+npm error 403 Forbidden - PUT https://registry.npmjs.org/@paulelyson%2felyui
+npm error 403 You cannot publish over the previously published versions: 0.1.3.
+```
+
+That exact version already exists on npm and versions are immutable. You forgot to bump, or you
+bumped `projects/elyui/package.json` but didn't re-run `npm run build:lib` — so `dist/elyui/` still
+holds the old manifest. See [step 2](#2-bump-the-version) and [step 3](#3-build).
+
+`npm view @paulelyson/elyui versions` lists everything already taken.
+
+#### `E403` — `Package name too similar to existing packages`
+
+npm's anti-typosquatting check on **new** package names. The fix is to scope it under your username
+(`@you/name`) and publish with `--access=public`. This is why the package is `@paulelyson/elyui` and
+not `elyui`.
+
+#### `E403` — `Two-factor authentication ... is required`
+
+2FA isn't set up on the account. See [Authentication and 2FA](#authentication-and-2fa) — note that
+npm no longer supports authenticator apps, only security keys, and Windows Hello counts as one.
+
+#### `ENEEDAUTH` — `This command requires you to be logged in`
+
+The honest version of `E404`. Same fix: `npm login`.
+
+#### Publish succeeded but npmjs.com shows the old README
+
+Not a failure. The package page is CDN-cached and lags by minutes; the version list usually updates
+before the rendered README does. `npm view @paulelyson/elyui version` is the source of truth.
 
 ### Pushing workflow files
 
