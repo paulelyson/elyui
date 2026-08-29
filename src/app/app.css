@@ -121,6 +121,19 @@
   color: var(--color-text-gray-light);
 }
 
+/* Demonstrates overriding the title scale from outside the component. */
+.demo-title-big {
+  --title-font-size: 3rem;
+}
+
+/* The projected <h1> keeps browser defaults otherwise; the component supplies
+   the sizing, so strip the UA margin and let it inherit. */
+.demo-title-reset {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 /* Steppers must stack with NO gap or the connector line breaks between them —
    the example container's default 1rem gap would leave a visible seam. */
 .demo-stepper-stack {

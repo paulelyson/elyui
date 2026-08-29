@@ -11,6 +11,7 @@ export * from './lib/components/snackbar/snackbar';
 export * from './lib/components/segmented-control/segmented-control';
 export * from './lib/components/textarea/textarea';
 export * from './lib/components/vertical-stepper/vertical-stepper';
+export * from './lib/components/title-section/title-section';
 
 // Services
 export * from './lib/services/snackbar.service';

@@ -1,0 +1,9 @@
+<div class="title-section" [ngClass]="[size, variant]">
+  <div class="title-section__title">
+    <ng-content></ng-content>
+  </div>
+
+  @if (showBottomBorder) {
+    <hr class="title-section__divider" />
+  }
+</div>

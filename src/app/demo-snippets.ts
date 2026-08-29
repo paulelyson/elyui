@@ -80,6 +80,39 @@ onNote(value: string): void {
   this.note = value;
 }`,
 
+  // ── Title section ─────────────────────────────────────────────────────
+  titleBasic: `<!-- Whatever you project becomes the heading, so you keep
+     control of the semantic element. -->
+<ely-title-section>
+  <h1>Inventory</h1>
+</ely-title-section>`,
+
+  titleSizes: `<ely-title-section size="xs">Extra small</ely-title-section>
+<ely-title-section size="sm">Small</ely-title-section>
+<ely-title-section size="md">Medium</ely-title-section>
+<ely-title-section size="lg">Large (default)</ely-title-section>`,
+
+  titleVariants: `<!-- variant colours both the heading and the rule beneath it. -->
+<ely-title-section variant="neutral" size="sm">Neutral</ely-title-section>
+<ely-title-section variant="primary" size="sm">Primary</ely-title-section>
+<ely-title-section variant="accent" size="sm">Accent</ely-title-section>
+<ely-title-section variant="danger" size="sm">Danger</ely-title-section>`,
+
+  titleBorder: `<ely-title-section size="sm">With rule (default)</ely-title-section>
+<ely-title-section size="sm" [showBottomBorder]="false">No rule</ely-title-section>`,
+
+  titleSlot: `<!-- The heading is a flex row, so icons and badges sit inline. -->
+<ely-title-section size="sm" variant="accent">
+  <ely-icon name="inventory" size="lg" variant="accent" />
+  <span>Equipment</span>
+  <ely-badge variant="accent" size="sm">128</ely-badge>
+</ely-title-section>`,
+
+  titleTheme: `/* Resize without changing the size input: */
+ely-title-section {
+  --title-font-size: 3rem;
+}`,
+
   // ── Vertical stepper ──────────────────────────────────────────────────
   stepperBasic: `<!-- Stack them; the connector line joins one step to the next.
      showLine="false" on the last one ends the chain. -->

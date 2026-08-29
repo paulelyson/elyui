@@ -120,6 +120,55 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Title Section</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A section heading with an optional rule beneath it. The heading itself is projected, so you
+    choose the semantic element — <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, or plain text —
+    and it lays out as a flex row, so icons and badges sit inline with the words.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.titleBasic" [stack]="true">
+    <ely-title-section>
+      <h1 class="demo-title-reset">Inventory</h1>
+    </ely-title-section>
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.titleSizes" [stack]="true">
+    <ely-title-section size="xs">Extra small</ely-title-section>
+    <ely-title-section size="sm">Small</ely-title-section>
+    <ely-title-section size="md">Medium</ely-title-section>
+    <ely-title-section size="lg">Large (default)</ely-title-section>
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.titleVariants" [stack]="true">
+    <ely-title-section variant="neutral" size="sm">Neutral</ely-title-section>
+    <ely-title-section variant="primary" size="sm">Primary</ely-title-section>
+    <ely-title-section variant="accent" size="sm">Accent</ely-title-section>
+    <ely-title-section variant="danger" size="sm">Danger</ely-title-section>
+  </app-code-example>
+
+  <app-code-example label="Bottom rule" [code]="snippets.titleBorder" [stack]="true">
+    <ely-title-section size="sm">With rule (default)</ely-title-section>
+    <ely-title-section size="sm" [showBottomBorder]="false">No rule</ely-title-section>
+  </app-code-example>
+
+  <app-code-example label="Inline content" [code]="snippets.titleSlot" [stack]="true">
+    <ely-title-section size="sm" variant="accent">
+      <ely-icon name="inventory" size="lg" variant="accent" />
+      <span>Equipment</span>
+      <ely-badge variant="accent" size="sm">128</ely-badge>
+    </ely-title-section>
+  </app-code-example>
+
+  <app-code-example label="Theming the scale" [code]="snippets.titleTheme" [stack]="true">
+    <ely-title-section size="sm" class="demo-title-big">Overridden</ely-title-section>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Vertical Stepper</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

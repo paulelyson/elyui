@@ -1,0 +1,92 @@
+/*
+ * A section heading is a block-level element. Angular hosts default to
+ * `display: inline`, which would ignore any width or margin a consumer set.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+.title-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  /*
+   * Exposed as a custom property rather than a bare value so consumers can
+   * retheme it without picking a different `size`:
+   *   ely-title-section { --title-font-size: 3rem; }
+   */
+  font-size: var(--title-font-size);
+  font-weight: 600;
+  color: var(--title-color);
+  padding: var(--title-space-top) 0 var(--title-space-bottom);
+}
+
+/*
+ * `<hr>` carries a UA default of `border: 1px inset` on all four sides plus
+ * vertical margins. Setting only `border-top` leaves the other three edges in
+ * place, which renders as a doubled or boxed line in some browsers — so the
+ * element is reset first.
+ */
+.title-section__divider {
+  margin: 0;
+  border: none;
+  border-top: 3px solid var(--title-color);
+}
+
+/* ================================
+  Sizes.
+  Headings need their own typographic scale — the shared --font-size-*
+  tokens top out at 16px, which is a control size, not a title size. These
+  stay local to the component rather than expanding the global theme.
+  ================================ */
+.title-section.xs {
+  --title-font-size: 1.125rem;
+  --title-space-top: 1rem;
+  --title-space-bottom: 1.25rem;
+}
+
+.title-section.sm {
+  --title-font-size: 1.5rem;
+  --title-space-top: 1.25rem;
+  --title-space-bottom: 1.5rem;
+}
+
+.title-section.md {
+  --title-font-size: 1.875rem;
+  --title-space-top: 1.5rem;
+  --title-space-bottom: 2rem;
+}
+
+.title-section.lg {
+  --title-font-size: 2.25rem;
+  --title-space-top: 2rem;
+  --title-space-bottom: 3rem;
+}
+
+/* ================================
+  Variants — one colour drives both the title and the rule beneath it
+  ================================ */
+.title-section.neutral {
+  --title-color: var(--color-text);
+}
+
+.title-section.primary {
+  --title-color: var(--color-text-primary-default);
+}
+
+.title-section.accent {
+  --title-color: var(--color-text-accent-default);
+}
+
+.title-section.success {
+  --title-color: var(--color-text-success-default);
+}
+
+.title-section.warning {
+  --title-color: var(--color-text-warning-default);
+}
+
+.title-section.danger {
+  --title-color: var(--color-text-danger-default);
+}
