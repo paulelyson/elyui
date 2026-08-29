@@ -120,6 +120,56 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Vertical Stepper</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A timeline row: a variant-coloured marker, an optional title, badge and timestamp, and whatever
+    you project as the step body. Stack them and the connector line joins one step to the next —
+    it grows with the content, so tall steps stay connected. Set
+    <code>[showLine]="false"</code> on the last one.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.stepperBasic" [stack]="true">
+    <div class="demo-stepper-stack">
+      <ely-vertical-stepper variant="success" title="Created" badgeContent="done" time="09:14" />
+      <ely-vertical-stepper variant="accent" title="In review" badgeContent="active" time="10:02" />
+      <ely-vertical-stepper variant="neutral" title="Archived" time="—" [showLine]="false" />
+    </div>
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.stepperVariants" [stack]="true">
+    <div class="demo-stepper-stack">
+      <ely-vertical-stepper variant="neutral" title="Neutral" badgeContent="neutral" />
+      <ely-vertical-stepper variant="primary" title="Primary" badgeContent="primary" />
+      <ely-vertical-stepper variant="accent" title="Accent" badgeContent="accent" />
+      <ely-vertical-stepper variant="success" title="Success" badgeContent="success" />
+      <ely-vertical-stepper variant="warning" title="Warning" badgeContent="warning" />
+      <ely-vertical-stepper variant="danger" title="Danger" badgeContent="danger" [showLine]="false" />
+    </div>
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.stepperSizes" [stack]="true">
+    <div class="demo-stepper-stack">
+      <ely-vertical-stepper size="xs" variant="accent" title="Extra small" time="xs" />
+      <ely-vertical-stepper size="sm" variant="accent" title="Small" time="sm" />
+      <ely-vertical-stepper size="md" variant="accent" title="Medium" time="md" />
+      <ely-vertical-stepper size="lg" variant="accent" title="Large" time="lg" [showLine]="false" />
+    </div>
+  </app-code-example>
+
+  <app-code-example label="Projected content" [code]="snippets.stepperContent" [stack]="true">
+    <div class="demo-stepper-stack">
+      <ely-vertical-stepper variant="warning" title="Quantity updated" badgeContent="3 → 5" time="11:20">
+        <p class="demo-step-body">Adjusted after the monthly stock count.</p>
+      </ely-vertical-stepper>
+      <ely-vertical-stepper variant="neutral" title="Closed" time="11:45" [showLine]="false" />
+    </div>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Textarea</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

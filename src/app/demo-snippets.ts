@@ -80,6 +80,33 @@ onNote(value: string): void {
   this.note = value;
 }`,
 
+  // ── Vertical stepper ──────────────────────────────────────────────────
+  stepperBasic: `<!-- Stack them; the connector line joins one step to the next.
+     showLine="false" on the last one ends the chain. -->
+<ely-vertical-stepper variant="success" title="Created" badgeContent="done" time="09:14" />
+<ely-vertical-stepper variant="accent" title="In review" badgeContent="active" time="10:02" />
+<ely-vertical-stepper variant="neutral" title="Archived" time="—" [showLine]="false" />`,
+
+  stepperVariants: `<ely-vertical-stepper variant="neutral" title="Neutral" badgeContent="neutral" />
+<ely-vertical-stepper variant="primary" title="Primary" badgeContent="primary" />
+<ely-vertical-stepper variant="accent" title="Accent" badgeContent="accent" />
+<ely-vertical-stepper variant="success" title="Success" badgeContent="success" />
+<ely-vertical-stepper variant="warning" title="Warning" badgeContent="warning" />
+<ely-vertical-stepper variant="danger" title="Danger" badgeContent="danger" [showLine]="false" />`,
+
+  stepperSizes: `<ely-vertical-stepper size="xs" variant="accent" title="Extra small" time="xs" />
+<ely-vertical-stepper size="sm" variant="accent" title="Small" time="sm" />
+<ely-vertical-stepper size="md" variant="accent" title="Medium" time="md" />
+<ely-vertical-stepper size="lg" variant="accent" title="Large" time="lg" [showLine]="false" />`,
+
+  stepperContent: `<!-- Anything you project becomes the step body,
+     and the connector line grows to match its height. -->
+<ely-vertical-stepper variant="warning" title="Quantity updated" badgeContent="3 → 5" time="11:20">
+  <p>Adjusted after the monthly stock count.</p>
+</ely-vertical-stepper>
+
+<ely-vertical-stepper variant="neutral" title="Closed" time="11:45" [showLine]="false" />`,
+
   // ── Icon ──────────────────────────────────────────────────────────────
   iconSizes: `<ely-icon name="star" size="xs" tooltip="xs" />
 <ely-icon name="star" size="sm" tooltip="sm" />

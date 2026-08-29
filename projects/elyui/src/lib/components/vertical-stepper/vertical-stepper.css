@@ -1,0 +1,200 @@
+/*
+ * A stepper is a block-level layout element, so the host is given an explicit
+ * display. Angular hosts default to `display: inline`, which would ignore any
+ * width a consumer set and collapse the row layout.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+.step {
+  display: flex;
+  flex-direction: row;
+  /*
+   * `stretch` is what lets the marker column span the full height of the step,
+   * so the connector line below grows with the content instead of stopping at
+   * a fixed offset.
+   */
+  align-items: stretch;
+}
+
+/* ================================
+  Marker column — circle plus the connector line beneath it
+  ================================ */
+.step__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.step__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  border: 1px solid var(--circle-border);
+  background: var(--circle-bg);
+  flex-shrink: 0;
+}
+
+.step__dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--circle-dot);
+}
+
+/*
+ * Grows to fill whatever height is left under the circle. Combined with the
+ * content's bottom padding this reaches the next stepper in a stack, without
+ * depending on any hardcoded offset.
+ */
+.step__line {
+  flex: 1;
+  width: 0;
+  min-height: var(--gap-lg);
+  margin-top: var(--gap-sm);
+  border-left: 1px solid var(--color-border-gray-idle);
+}
+
+/* ================================
+  Content
+  ================================ */
+.step__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.step__header {
+  display: flex;
+  align-items: center;
+}
+
+/* Pushes the timestamp to the far end. Replaces an inline style="flex: 1". */
+.step__spacer {
+  flex: 1;
+}
+
+.step__title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.step__time {
+  color: var(--color-text-gray-light);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+/* ================================
+  Sizes.
+  Circle and dot diameters are structural rather than theme tokens (the same
+  reasoning as badge's min-width), so they live here as local custom properties
+  instead of being promoted into elyui.css. Every offset that used to be a
+  magic number is derived from them.
+  ================================ */
+.step.xs {
+  --circle-size: 16px;
+  --dot-size: 6px;
+  gap: var(--gap-md);
+}
+
+.step.sm {
+  --circle-size: 20px;
+  --dot-size: 8px;
+  gap: var(--gap-lg);
+}
+
+.step.md {
+  --circle-size: 24px;
+  --dot-size: 10px;
+  gap: var(--gap-lg);
+}
+
+.step.lg {
+  --circle-size: 28px;
+  --dot-size: 12px;
+  gap: var(--gap-lg);
+}
+
+.step.xs .step__title {
+  font-size: var(--font-size-xs);
+}
+
+.step.sm .step__title {
+  font-size: var(--font-size-sm);
+}
+
+.step.md .step__title {
+  font-size: var(--font-size-md);
+}
+
+.step.lg .step__title {
+  font-size: var(--font-size-lg);
+}
+
+.step.xs .step__header,
+.step.sm .step__header {
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-xs);
+}
+
+.step.md .step__header,
+.step.lg .step__header {
+  gap: var(--gap-lg);
+  margin-bottom: var(--gap-sm);
+}
+
+.step.xs .step__content {
+  padding-bottom: var(--gap-lg);
+}
+
+.step.sm .step__content,
+.step.md .step__content,
+.step.lg .step__content {
+  padding-bottom: calc(var(--gap-lg) * 2);
+}
+
+/* ================================
+  Variants — expose --circle-* for the marker rules above to consume
+  ================================ */
+.step.neutral {
+  --circle-border: var(--color-border-gray-idle);
+  --circle-bg: var(--color-bg-gray-idle);
+  --circle-dot: var(--color-text);
+}
+
+.step.primary {
+  --circle-border: var(--color-border-primary-idle);
+  --circle-bg: var(--color-bg-primary-idle);
+  --circle-dot: var(--color-text-primary-default);
+}
+
+.step.accent {
+  --circle-border: var(--color-border-accent-idle);
+  --circle-bg: var(--color-bg-accent-idle);
+  --circle-dot: var(--color-text-accent-default);
+}
+
+.step.success {
+  --circle-border: var(--color-border-success-idle);
+  --circle-bg: var(--color-bg-success-idle);
+  --circle-dot: var(--color-text-success-default);
+}
+
+.step.warning {
+  --circle-border: var(--color-border-warning-idle);
+  --circle-bg: var(--color-bg-warning-idle);
+  --circle-dot: var(--color-text-warning-default);
+}
+
+.step.danger {
+  --circle-border: var(--color-border-danger-idle);
+  --circle-bg: var(--color-bg-danger-idle);
+  --circle-dot: var(--color-text-danger-default);
+}

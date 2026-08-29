@@ -320,7 +320,7 @@ Fields set `box-sizing: border-box` on themselves, so padding and borders never 
 
 ## Components
 
-`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `Textarea`
+`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `Textarea` · `VerticalStepper`
 
 Most accept:
 

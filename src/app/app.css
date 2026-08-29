@@ -121,6 +121,19 @@
   color: var(--color-text-gray-light);
 }
 
+/* Steppers must stack with NO gap or the connector line breaks between them —
+   the example container's default 1rem gap would leave a visible seam. */
+.demo-stepper-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-step-body {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-gray-light);
+}
+
 /* Demo helpers for the Textarea width/layout examples. These live here rather
    than in the library — they show what a CONSUMER writes to control width. */
 .demo-narrow {

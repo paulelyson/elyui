@@ -10,6 +10,7 @@ export * from './lib/components/toggle/toggle';
 export * from './lib/components/snackbar/snackbar';
 export * from './lib/components/segmented-control/segmented-control';
 export * from './lib/components/textarea/textarea';
+export * from './lib/components/vertical-stepper/vertical-stepper';
 
 // Services
 export * from './lib/services/snackbar.service';

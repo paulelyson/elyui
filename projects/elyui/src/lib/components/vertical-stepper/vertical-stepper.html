@@ -1,0 +1,27 @@
+<div class="step" [ngClass]="[size, variant]">
+  <div class="step__marker">
+    <div class="step__circle">
+      <div class="step__dot"></div>
+    </div>
+    @if (showLine) {
+      <div class="step__line"></div>
+    }
+  </div>
+
+  <div class="step__content">
+    <div class="step__header">
+      @if (title) {
+        <span class="step__title">{{ title }}</span>
+      }
+      @if (badgeContent) {
+        <ely-badge [variant]="variant" [size]="badgeSize">{{ badgeContent }}</ely-badge>
+      }
+      <span class="step__spacer"></span>
+      @if (time) {
+        <span class="step__time">{{ time }}</span>
+      }
+    </div>
+
+    <ng-content></ng-content>
+  </div>
+</div>
