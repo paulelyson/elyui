@@ -1,0 +1,43 @@
+@if (label || tag) {
+  <label class="field__label" [attr.for]="id">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </label>
+}
+
+<div
+  class="field__box"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.radiusless]="!hasRadius"
+  [class.is-disabled]="disabled"
+  [class.is-readonly]="readonly"
+>
+  <input
+    class="field__control"
+    [id]="id"
+    [type]="type"
+    [value]="value"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    autocomplete="off"
+    (input)="onInput($any($event.target).value)"
+    (blur)="onBlur()"
+  />
+
+  @if (suffixIcon) {
+    <ely-icon
+      class="field__suffix"
+      [name]="suffixIcon"
+      [size]="size"
+      [variant]="variant"
+      [clickable]="suffixIconClickable"
+      (iconclicked)="onSuffixIconClick()"
+    />
+  }
+</div>

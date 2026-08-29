@@ -219,6 +219,85 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Input</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A plain <code>&lt;input&gt;</code> implementing <code>ControlValueAccessor</code> — no
+    <code>mat-form-field</code>. Shares its sizing and border treatment with
+    <code>Textarea</code>, so the two line up in the same form. Fluid by default.
+  </p>
+
+  <app-code-example label="Sizes" [code]="snippets.inputSizes" [stack]="true">
+    <ely-input label="Extra small" size="xs" placeholder="xs" />
+    <ely-input label="Small" size="sm" placeholder="sm" />
+    <ely-input label="Medium" size="md" placeholder="md" />
+    <ely-input label="Large" size="lg" placeholder="lg" />
+  </app-code-example>
+
+  <app-code-example label="Variants (focus ring)" [code]="snippets.inputVariants" [stack]="true">
+    <ely-input label="Neutral" variant="neutral" placeholder="focus me" />
+    <ely-input label="Primary" variant="primary" placeholder="focus me" />
+    <ely-input label="Danger" variant="danger" placeholder="focus me" />
+  </app-code-example>
+
+  <app-code-example label="Types" [code]="snippets.inputTypes" [stack]="true">
+    <ely-input label="Email" type="email" placeholder="you@example.com" />
+    <ely-input label="Password" type="password" placeholder="••••••••" />
+    <ely-input label="Number" type="number" placeholder="0" />
+  </app-code-example>
+
+  <app-code-example label="Suffix icon" [code]="snippets.inputSuffix" [stack]="true">
+    <ely-input label="Search" suffixIcon="search" placeholder="Equipment name" />
+    <ely-input
+      label="Clearable"
+      suffixIcon="close"
+      variant="danger"
+      [suffixIconClickable]="true"
+      [value]="clearable"
+      (valueChange)="clearable = $event"
+      (suffixIconClick)="clearable = ''" />
+    <span class="event-log">{{ clearable || 'type, then click the ×' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Border and radius" [code]="snippets.inputBorder" [stack]="true">
+    <ely-input label="Bordered" placeholder="default" />
+    <ely-input label="Seamless" [hasBorder]="false" placeholder="no border" />
+    <ely-input label="Square" [hasRadius]="false" placeholder="no radius" />
+  </app-code-example>
+
+  <app-code-example label="States" [code]="snippets.inputStates" [stack]="true">
+    <ely-input label="Disabled" [disabled]="true" value="Cannot edit" />
+    <ely-input label="Readonly" [readonly]="true" value="Can select, cannot edit" />
+  </app-code-example>
+
+  <app-code-example label="Width" [code]="snippets.inputWidth" [stack]="true">
+    <ely-input label="Fluid (default)" />
+    <ely-input label="Auto" width="auto" />
+    <ely-input label="Pinned" class="demo-narrow" />
+  </app-code-example>
+
+  <app-code-example label="Binding — [(ngModel)]" [code]="snippets.inputNgModel" [stack]="true">
+    <ely-input label="Name" [(ngModel)]="name" />
+    <span class="event-log">{{ name || 'type to bind' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Binding — [formControl]" [code]="snippets.inputFormControl" [stack]="true">
+    <ely-input label="Name" [formControl]="nameControl" />
+    <span class="event-log">
+      {{ nameControl.value || 'type to bind' }} ·
+      {{ nameControl.touched ? 'touched' : 'untouched' }}
+    </span>
+  </app-code-example>
+
+  <app-code-example label="Binding — (valueChange)" [code]="snippets.inputValueChange" [stack]="true">
+    <ely-input label="Name" [value]="plainName" (valueChange)="plainName = $event" />
+    <span class="event-log">{{ plainName || 'type to emit' }}</span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Textarea</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

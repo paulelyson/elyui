@@ -6,6 +6,57 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Input ─────────────────────────────────────────────────────────────
+  inputSizes: `<ely-input label="Extra small" size="xs" placeholder="xs" />
+<ely-input label="Small" size="sm" placeholder="sm" />
+<ely-input label="Medium" size="md" placeholder="md" />
+<ely-input label="Large" size="lg" placeholder="lg" />`,
+
+  inputVariants: `<!-- variant colours the focus ring and the suffix icon. -->
+<ely-input label="Neutral" variant="neutral" placeholder="focus me" />
+<ely-input label="Primary" variant="primary" placeholder="focus me" />
+<ely-input label="Danger" variant="danger" placeholder="focus me" />`,
+
+  inputTypes: `<!-- type passes straight through to the native input. -->
+<ely-input label="Email" type="email" placeholder="you@example.com" />
+<ely-input label="Password" type="password" placeholder="••••••••" />
+<ely-input label="Number" type="number" placeholder="0" />`,
+
+  inputSuffix: `<!-- Set suffixIconClickable to emit (suffixIconClick). -->
+<ely-input label="Search" suffixIcon="search" placeholder="Equipment name" />
+
+<ely-input
+  label="Clearable"
+  suffixIcon="close"
+  [suffixIconClickable]="true"
+  (suffixIconClick)="clear()" />`,
+
+  inputBorder: `<ely-input label="Bordered" placeholder="default" />
+<ely-input label="Seamless" [hasBorder]="false" placeholder="no border" />
+<ely-input label="Square" [hasRadius]="false" placeholder="no radius" />`,
+
+  inputStates: `<ely-input label="Disabled" [disabled]="true" value="Cannot edit" />
+<ely-input label="Readonly" [readonly]="true" value="Can select, cannot edit" />`,
+
+  inputWidth: `<!-- Fluid by default. width="auto" shrinks to content;
+     for an exact width set one on the host: ely-input.narrow { width: 220px } -->
+<ely-input label="Fluid (default)" />
+<ely-input label="Auto" width="auto" />
+<ely-input label="Pinned" class="narrow" />`,
+
+  inputNgModel: `<ely-input label="Name" [(ngModel)]="name" />
+
+// In your component:
+name: string = '';`,
+
+  inputFormControl: `<ely-input label="Name" [formControl]="nameControl" />
+
+// In your component:
+nameControl = new FormControl('');`,
+
+  inputValueChange: `<!-- No form needed — plain [value] plus (valueChange). -->
+<ely-input label="Name" [value]="name" (valueChange)="onName($event)" />`,
+
   // ── Textarea ──────────────────────────────────────────────────────────
   textareaSizes: `<ely-textarea label="Extra small" size="xs" placeholder="xs" />
 <ely-textarea label="Small" size="sm" placeholder="sm" />

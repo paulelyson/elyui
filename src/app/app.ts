@@ -7,6 +7,7 @@ import {
   Button,
   Toggle,
   SegmentedControl,
+  TextInput,
   Textarea,
   VerticalStepper,
   TitleSection,
@@ -28,6 +29,7 @@ import { SNIPPETS } from './demo-snippets';
     Button,
     Toggle,
     SegmentedControl,
+    TextInput,
     Textarea,
     VerticalStepper,
     TitleSection,
@@ -59,6 +61,12 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Input binding demos.
+  protected name: string = '';
+  protected readonly nameControl: FormControl<string | null> = new FormControl('');
+  protected plainName: string = '';
+  protected clearable: string = '';
 
   constructor(private snackbarService: SnackbarService) {}
 

@@ -1,0 +1,168 @@
+/*
+ * Mirrors textarea.css deliberately — an input and a textarea sitting in the
+ * same form at the same `size` must be visually identical, so the padding,
+ * border, radius, background and focus treatment are kept in lockstep.
+ *
+ * The one structural difference: the border and padding live on a wrapper
+ * (`.field__box`) rather than on the control itself, so the suffix icon sits
+ * inside the bordered box. The rendered result matches textarea.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+/*
+ * width="auto" — shrink to content. Uses `width: fit-content` rather than
+ * `display: inline-block` because flex and grid items are blockified by the
+ * spec, which would silently undo an inline-block host.
+ */
+:host(.width-auto) {
+  width: fit-content;
+}
+
+:host(.width-auto) .field__box {
+  width: auto;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--gap-md);
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control {
+  flex: 1;
+  /* Lets the input shrink below its intrinsic size inside a flex row. */
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+.field__control::placeholder {
+  color: var(--color-text-gray-light);
+}
+
+.field__suffix {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ================================
+  Sizes — same scale as textarea so the two line up
+  ================================ */
+.field__box.xs {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.field__box.sm {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.field__box.md {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+  border-radius: var(--border-radius-md);
+}
+
+.field__box.lg {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__box.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__box.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__box.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__box.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__box.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__box.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+/* :focus-within, not :focus — the focusable element is the inner input. */
+.field__box:focus-within {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States
+  ================================ */
+.field__box.is-disabled {
+  opacity: 0.6;
+}
+
+.field__box.is-disabled .field__control {
+  cursor: not-allowed;
+}
+
+.field__box.is-readonly {
+  background: transparent;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie —
+  both are two-class selectors, so source order decides.
+  ================================ */
+.field__box.borderless {
+  border-color: transparent;
+}
+
+.field__box.borderless:focus-within {
+  border-color: var(--field-accent);
+}
+
+.field__box.radiusless {
+  border-radius: 0;
+}
