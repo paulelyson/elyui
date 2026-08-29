@@ -35,7 +35,7 @@ elyui/
 
 ## Status
 
-Pre-1.0, live on npm. Components are migrated one at a time. Published: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl. Migrated but not yet published: Textarea. The remaining form controls (input, dropdown, autocomplete, datepicker, tab) are next.
+Pre-1.0, live on npm. Components are migrated one at a time: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl, Textarea, VerticalStepper, TitleSection. Next up are the remaining Material-free leaves (empty-placeholder, avatar, file-input, side-navigation), then the form controls (input, dropdown, tab, autocomplete, datepicker).
 
 ## Development
 
