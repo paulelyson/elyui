@@ -6,6 +6,45 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Dropdown ──────────────────────────────────────────────────────────
+  dropdownBasic: `<!-- options accepts a plain string[] ... -->
+<ely-dropdown label="Condition" placeholder="Select..." [options]="conditions" />
+
+// In your component:
+conditions: string[] = ['Good', 'Damaged', 'Under repair'];`,
+
+  dropdownOptions: `<!-- ...or DropdownOption[] when the value differs from the label. -->
+<ely-dropdown label="Status" placeholder="Select..." [options]="statuses" />
+
+// In your component:
+statuses: DropdownOption[] = [
+  { value: 'AVAILABLE', label: 'Available' },
+  { value: 'BORROWED', label: 'Borrowed' },
+  { value: 'RETIRED', label: 'Retired', disabled: true },
+];`,
+
+  dropdownSizes: `<ely-dropdown label="Extra small" size="xs" [options]="conditions" />
+<ely-dropdown label="Small" size="sm" [options]="conditions" />
+<ely-dropdown label="Medium" size="md" [options]="conditions" />
+<ely-dropdown label="Large" size="lg" [options]="conditions" />`,
+
+  dropdownVariants: `<ely-dropdown label="Neutral" variant="neutral" [options]="conditions" />
+<ely-dropdown label="Primary" variant="primary" [options]="conditions" />
+<ely-dropdown label="Danger" variant="danger" [options]="conditions" />`,
+
+  dropdownBorder: `<ely-dropdown label="Bordered" [options]="conditions" />
+<ely-dropdown label="Seamless" [hasBorder]="false" [options]="conditions" />
+<ely-dropdown label="Square" [hasRadius]="false" [options]="conditions" />
+
+<!-- <select> has no readonly equivalent — use disabled. -->
+<ely-dropdown label="Disabled" [disabled]="true" [options]="conditions" />`,
+
+  dropdownBinding: `<!-- Works with ngModel, formControl, or plain value/valueChange. -->
+<ely-dropdown label="Condition" [(ngModel)]="condition" [options]="conditions" />
+<ely-dropdown label="Condition" [formControl]="conditionControl" [options]="conditions" />
+<ely-dropdown label="Condition" [value]="condition"
+              (valueChange)="condition = $event" [options]="conditions" />`,
+
   // ── Input ─────────────────────────────────────────────────────────────
   inputSizes: `<ely-input label="Extra small" size="xs" placeholder="xs" />
 <ely-input label="Small" size="sm" placeholder="sm" />

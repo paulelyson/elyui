@@ -1,0 +1,181 @@
+/*
+ * A native <select>, styled to sit alongside Input and Textarea.
+ *
+ * Only the CLOSED control is ours. The open list is drawn by the operating
+ * system and cannot be styled cross-browser — that is the deliberate trade for
+ * getting keyboard navigation, type-ahead, screen-reader support and native
+ * mobile pickers for free, with no overlay code to maintain.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+/*
+ * width="auto" — shrink to content. `width: fit-content` rather than
+ * `display: inline-block`, because flex and grid items are blockified by the
+ * spec and would silently undo an inline-block host.
+ */
+:host(.width-auto) {
+  width: fit-content;
+}
+
+:host(.width-auto) .field__box {
+  width: auto;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+/*
+ * The select spans the whole box — including the area under the chevron — so a
+ * click anywhere opens it. The chevron floats on top with `pointer-events:
+ * none` so it never swallows that click.
+ */
+.field__box {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control {
+  /* Strips the OS-drawn arrow so the chevron below is the only one shown. */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--field-padding);
+  padding-right: var(--field-chevron-space);
+  border: none;
+  outline: none;
+  background: transparent;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-size: var(--field-font-size);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.field__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--field-chevron-right);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* ================================
+  Sizes — same padding/radius/font scale as Input and Textarea
+  ================================ */
+.field__box.xs {
+  --field-padding: var(--padding-xs);
+  --field-font-size: var(--font-size-xs);
+  --field-chevron-space: 1.5rem;
+  --field-chevron-right: 6px;
+  border-radius: var(--border-radius-xs);
+}
+
+.field__box.sm {
+  --field-padding: var(--padding-sm);
+  --field-font-size: var(--font-size-sm);
+  --field-chevron-space: 1.75rem;
+  --field-chevron-right: 8px;
+  border-radius: var(--border-radius-sm);
+}
+
+.field__box.md {
+  --field-padding: var(--padding-md);
+  --field-font-size: var(--font-size-md);
+  --field-chevron-space: 2rem;
+  --field-chevron-right: 10px;
+  border-radius: var(--border-radius-md);
+}
+
+.field__box.lg {
+  --field-padding: var(--padding-lg);
+  --field-font-size: var(--font-size-lg);
+  --field-chevron-space: 2.25rem;
+  --field-chevron-right: 12px;
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__box.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__box.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__box.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__box.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__box.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__box.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+/* :focus-within, not :focus — the focusable element is the inner select. */
+.field__box:focus-within {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States.
+  Note: <select> has no readonly equivalent — use `disabled` instead.
+  ================================ */
+.field__box.is-disabled {
+  opacity: 0.6;
+}
+
+.field__box.is-disabled .field__control {
+  cursor: not-allowed;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie —
+  both are two-class selectors, so source order decides.
+  ================================ */
+.field__box.borderless {
+  border-color: transparent;
+}
+
+.field__box.borderless:focus-within {
+  border-color: var(--field-accent);
+}
+
+.field__box.radiusless {
+  border-radius: 0;
+}

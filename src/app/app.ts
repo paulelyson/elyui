@@ -7,6 +7,8 @@ import {
   Button,
   Toggle,
   SegmentedControl,
+  Dropdown,
+  DropdownOption,
   TextInput,
   Textarea,
   VerticalStepper,
@@ -29,6 +31,7 @@ import { SNIPPETS } from './demo-snippets';
     Button,
     Toggle,
     SegmentedControl,
+    Dropdown,
     TextInput,
     Textarea,
     VerticalStepper,
@@ -61,6 +64,16 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Dropdown demos.
+  protected readonly conditions: string[] = ['Good', 'Damaged', 'Under repair'];
+  protected readonly statuses: DropdownOption[] = [
+    { value: 'AVAILABLE', label: 'Available' },
+    { value: 'BORROWED', label: 'Borrowed' },
+    { value: 'RETIRED', label: 'Retired', disabled: true },
+  ];
+  protected condition: string = '';
+  protected readonly conditionControl: FormControl<string | null> = new FormControl('');
 
   // Input binding demos.
   protected name: string = '';

@@ -219,6 +219,56 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Dropdown</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A native <code>&lt;select&gt;</code> with the OS arrow stripped and an
+    <code>ely-icon</code> chevron in its place. The closed control matches
+    <code>Input</code> exactly; the open list is drawn by the operating system, which is the
+    deliberate trade — keyboard navigation, type-ahead, screen readers and native mobile pickers
+    all come for free, with no overlay code to maintain.
+  </p>
+
+  <app-code-example label="Basic — string[]" [code]="snippets.dropdownBasic" [stack]="true">
+    <ely-dropdown label="Condition" placeholder="Select..." [options]="conditions" />
+  </app-code-example>
+
+  <app-code-example label="DropdownOption[]" [code]="snippets.dropdownOptions" [stack]="true">
+    <ely-dropdown label="Status" placeholder="Select..." [options]="statuses" />
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.dropdownSizes" [stack]="true">
+    <ely-dropdown label="Extra small" size="xs" [options]="conditions" />
+    <ely-dropdown label="Small" size="sm" [options]="conditions" />
+    <ely-dropdown label="Medium" size="md" [options]="conditions" />
+    <ely-dropdown label="Large" size="lg" [options]="conditions" />
+  </app-code-example>
+
+  <app-code-example label="Variants (focus ring)" [code]="snippets.dropdownVariants" [stack]="true">
+    <ely-dropdown label="Neutral" variant="neutral" [options]="conditions" />
+    <ely-dropdown label="Primary" variant="primary" [options]="conditions" />
+    <ely-dropdown label="Danger" variant="danger" [options]="conditions" />
+  </app-code-example>
+
+  <app-code-example label="Border, radius, disabled" [code]="snippets.dropdownBorder" [stack]="true">
+    <ely-dropdown label="Bordered" [options]="conditions" />
+    <ely-dropdown label="Seamless" [hasBorder]="false" [options]="conditions" />
+    <ely-dropdown label="Square" [hasRadius]="false" [options]="conditions" />
+    <ely-dropdown label="Disabled" [disabled]="true" [options]="conditions" />
+  </app-code-example>
+
+  <app-code-example label="Binding" [code]="snippets.dropdownBinding" [stack]="true">
+    <ely-dropdown label="ngModel" [(ngModel)]="condition" [options]="conditions" />
+    <ely-dropdown label="formControl" [formControl]="conditionControl" [options]="conditions" />
+    <span class="event-log">
+      ngModel: {{ condition || '—' }} · formControl: {{ conditionControl.value || '—' }}
+    </span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Input</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

@@ -1,0 +1,44 @@
+@if (label || tag) {
+  <label class="field__label" [attr.for]="id">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </label>
+}
+
+<div
+  class="field__box"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.radiusless]="!hasRadius"
+  [class.is-disabled]="disabled"
+>
+  <select
+    class="field__control"
+    [id]="id"
+    [value]="value"
+    [disabled]="disabled"
+    (change)="onSelect($any($event.target).value)"
+    (blur)="onBlur()"
+  >
+    @if (placeholder) {
+      <option value="" disabled hidden>{{ placeholder }}</option>
+    }
+    @for (option of normalizedOptions; track option.value) {
+      <option [value]="option.value" [disabled]="option.disabled ?? false">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+
+  <ely-icon
+    class="field__chevron"
+    name="expand_more"
+    [size]="size"
+    [variant]="variant"
+    [clickable]="false"
+  />
+</div>
