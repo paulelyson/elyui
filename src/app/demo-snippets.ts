@@ -6,6 +6,40 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── File input ────────────────────────────────────────────────────────
+  fileInputBasic: `<!-- Click the zone or drop a file onto it. -->
+<ely-file-input
+  label="Photo"
+  (filesSelected)="onFiles($event)"
+  (fileRead)="preview = $event"
+  (rejected)="onRejected($event)" />
+
+// In your component:
+onFiles(files: File[]): void { /* upload them */ }
+
+// Rejections are emitted, not swallowed:
+onRejected(rejections: FileRejection[]): void {
+  for (const r of rejections) {
+    this.snackbar.openSnackbar({
+      type: 'error', icon: 'error',
+      message: [\`\${r.file.name} — \${r.reason === 'size' ? 'too large' : 'wrong type'}\`],
+    });
+  }
+}`,
+
+  fileInputMultiple: `<!-- accept drives validation, not just the file dialog. -->
+<ely-file-input
+  label="Attachments"
+  accept=".pdf,.docx"
+  hint="PDF or Word, up to 2 MB"
+  [multiple]="true"
+  [maxSizeBytes]="2000000"
+  [readAsDataUrl]="false" />`,
+
+  fileInputStates: `<ely-file-input label="Primary" variant="primary" />
+<ely-file-input label="Seamless" [hasBorder]="false" />
+<ely-file-input label="Disabled" [disabled]="true" />`,
+
   // ── Data row ──────────────────────────────────────────────────────────
   dataRowBasic: `<!-- showHeader on the first row only; the rest inherit the
      column widths from their own weights. -->

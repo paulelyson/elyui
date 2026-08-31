@@ -11,6 +11,8 @@ import {
   AutocompleteOption,
   DataRow,
   RowColumnConfig,
+  FileInput,
+  FileRejection,
   Datepicker,
   DateRangePicker,
   DateRange,
@@ -40,6 +42,7 @@ import { SNIPPETS } from './demo-snippets';
     SegmentedControl,
     Autocomplete,
     DataRow,
+    FileInput,
     Datepicker,
     DateRangePicker,
     Dropdown,
@@ -75,6 +78,9 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // File input demos.
+  protected fileStatus: string = '';
 
   // Data row demos.
   protected readonly dataRows: { id: number; columns: RowColumnConfig[] }[] = [
@@ -197,6 +203,16 @@ export class App {
 
   onNote(value: string): void {
     this.note = value;
+  }
+
+  onFilesSelected(files: File[]): void {
+    this.fileStatus = `accepted: ${files.map((file) => file.name).join(', ')}`;
+  }
+
+  onFilesRejected(rejections: FileRejection[]): void {
+    this.fileStatus = rejections
+      .map((rejection) => `rejected: ${rejection.file.name} (${rejection.reason})`)
+      .join(' · ');
   }
 
   showSnackbar(type: ISnackBarConfig['type'], hasBorder: boolean = true): void {

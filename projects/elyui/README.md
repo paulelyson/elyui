@@ -222,7 +222,7 @@ The full token list is short and readable — skim [`styles/elyui.css`](./styles
 
 `Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` ·
 `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` ·
-`DateRangePicker` · `DataRow` · `VerticalStepper` · `TitleSection`
+`DateRangePicker` · `DataRow` · `FileInput` · `VerticalStepper` · `TitleSection`
 
 Most accept `size` (`xs · sm · md · lg`), `variant` (`neutral · primary · accent · success ·
 warning · danger`), and `hasBorder` for a seamless borderless look. Nothing is forced on you — don't

@@ -1,0 +1,51 @@
+@if (label || tag) {
+  <span class="field__label">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </span>
+}
+
+<label
+  class="drop"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.radiusless]="!hasRadius"
+  [class.is-dragging]="isDragging"
+  [class.is-disabled]="disabled"
+  [attr.for]="id"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <!--
+    Visually hidden rather than display:none. The source hid it with
+    display:none and never wired anything to open it, so the control could
+    never be activated at all — and a display:none input is also removed from
+    the accessibility tree and cannot be focused.
+  -->
+  <input
+    class="drop__input"
+    type="file"
+    [id]="id"
+    [accept]="accept"
+    [multiple]="multiple"
+    [disabled]="disabled"
+    (change)="onFileChange($event)"
+  />
+
+  <ely-icon name="cloud_upload" [size]="size" [variant]="variant" [clickable]="false" />
+
+  <span class="drop__hint">{{ hint }}</span>
+
+  @if (selected.length) {
+    <ul class="drop__files">
+      @for (file of selected; track file.name) {
+        <li>{{ file.name }}</li>
+      }
+    </ul>
+  }
+</label>

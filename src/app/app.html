@@ -219,6 +219,45 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>File Input</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A drop zone wrapping a visually-hidden <code>&lt;input type="file"&gt;</code>, so clicking
+    anywhere opens the dialog natively. Supports drag and drop, validates against the
+    <code>accept</code> string, and <strong>emits rejections</strong> rather than discarding
+    invalid files silently.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.fileInputBasic" [stack]="true">
+    <ely-file-input
+      label="Photo"
+      (filesSelected)="onFilesSelected($event)"
+      (rejected)="onFilesRejected($event)" />
+    <span class="event-log">{{ fileStatus || 'pick or drop an image' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Multiple, custom accept" [code]="snippets.fileInputMultiple" [stack]="true">
+    <ely-file-input
+      label="Attachments"
+      accept=".pdf,.docx"
+      hint="PDF or Word, up to 2 MB"
+      [multiple]="true"
+      [maxSizeBytes]="2000000"
+      [readAsDataUrl]="false"
+      (filesSelected)="onFilesSelected($event)"
+      (rejected)="onFilesRejected($event)" />
+  </app-code-example>
+
+  <app-code-example label="Variants and states" [code]="snippets.fileInputStates" [stack]="true">
+    <ely-file-input label="Primary" variant="primary" />
+    <ely-file-input label="Seamless" [hasBorder]="false" />
+    <ely-file-input label="Disabled" [disabled]="true" />
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Data Row</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

@@ -1,0 +1,158 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+:host(.width-auto) {
+  width: fit-content;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+/*
+ * A <label> wrapping the input, so clicking anywhere in the zone opens the
+ * file dialog natively — no click handler and no template ref needed.
+ */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-md);
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  background: var(--color-bg-gray-idle);
+  border: 2px dashed var(--color-border-gray-idle);
+  color: var(--color-text-gray-light);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+/*
+ * Visually hidden but still focusable and still in the accessibility tree.
+ * `display: none` would remove it from both.
+ */
+.drop__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.drop__hint {
+  font-size: var(--font-size-sm);
+}
+
+.drop__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+/* ================================
+  States
+  ================================ */
+.drop:hover,
+.drop.is-dragging {
+  border-color: var(--drop-accent);
+}
+
+.drop:focus-within {
+  border-color: var(--drop-accent);
+  box-shadow: 0 0 0 2px var(--drop-accent);
+}
+
+.drop.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================
+  Sizes
+  ================================ */
+.drop.xs {
+  padding: 0.75rem;
+  border-radius: var(--border-radius-xs);
+}
+
+.drop.sm {
+  padding: 1rem;
+  border-radius: var(--border-radius-sm);
+}
+
+.drop.md {
+  padding: 1.5rem;
+  border-radius: var(--border-radius-md);
+}
+
+.drop.lg {
+  padding: 2rem;
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --drop-accent for the state rules to consume
+  ================================ */
+.drop.neutral {
+  --drop-accent: var(--color-border-gray-idle);
+}
+
+.drop.primary {
+  --drop-accent: var(--color-border-primary-idle);
+}
+
+.drop.accent {
+  --drop-accent: var(--color-border-accent-idle);
+}
+
+.drop.success {
+  --drop-accent: var(--color-border-success-idle);
+}
+
+.drop.warning {
+  --drop-accent: var(--color-border-warning-idle);
+}
+
+.drop.danger {
+  --drop-accent: var(--color-border-danger-idle);
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie.
+  ================================ */
+.drop.borderless {
+  border-color: transparent;
+}
+
+.drop.borderless:hover,
+.drop.borderless:focus-within,
+.drop.borderless.is-dragging {
+  border-color: var(--drop-accent);
+}
+
+.drop.radiusless {
+  border-radius: 0;
+}
