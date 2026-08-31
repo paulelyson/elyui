@@ -124,9 +124,12 @@ body. Two consequences:
 - it does not flip upward when the field sits near the bottom of the viewport
 
 This is not theoretical: it broke on the very first render, because the demo's own
-`.example` wrapper had `overflow: hidden`. That wrapper has been fixed, and the constraint is
-documented in the published README — but any consumer putting an autocomplete inside a card,
-dialog, or scroll container with hidden overflow will hit it.
+`.example` wrapper had `overflow: hidden`. That wrapper has been fixed — but any consumer putting an
+autocomplete inside a card, dialog, or scroll container with hidden overflow will hit it.
+
+**The published README no longer documents this.** It used to, and the caveat was deliberately
+dropped when the README was cut down to a short pitch. So a consumer now hits this with no warning
+anywhere, which raises the priority of an actual fix rather than lowering it.
 
 **Fix:** port the panel to `@angular/cdk/overlay`, which is already a peer dependency. It handles
 viewport-aware flipping, scroll strategies, and escaping clipping ancestors. The trade is that the

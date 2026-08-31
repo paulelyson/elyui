@@ -1,6 +1,6 @@
 # elyui (workspace)
 
-**A developer-friendly Angular Material.**
+**Developer-friendly UI components for Angular.**
 
 This is the **development workspace** — not the package. The publishable library lives in `projects/elyui/` and ships to npm as [`@paulelyson/elyui`](https://www.npmjs.com/package/@paulelyson/elyui). Everything else here (`src/`) is a demo app that consumes the library exactly like an external project would, and doubles as a living overview of every component.
 
@@ -10,9 +10,9 @@ This is the **development workspace** — not the package. The publishable libra
 
 ## The Goal
 
-Angular Material is genuinely great at the hard parts — accessibility, keyboard handling, overlay positioning, form-control plumbing — and elyui keeps all of it. What it throws out is everything you *see*: the ripples, the elevated backgrounds, the heavy visual identity, and the small mountain of template markup you write to get a single styled input on screen.
+A component should be **one line of HTML** with sensible defaults, and retheming it should mean editing a CSS variable — not learning a theming API.
 
-Keep Material's brain. Lose its wardrobe.
+Angular Material was the starting point: it is genuinely great at the hard parts, and it carried the early components. But the dependency is being **deliberately reduced**, not embraced. Every form control is now hand-rolled — there is no `mat-form-field` anywhere — and what remains of Material is four narrow usages listed under [Status](#status). The verbosity lives inside the library, never in your templates.
 
 ### Principles
 

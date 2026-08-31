@@ -1,7 +1,7 @@
 {
   "name": "@paulelyson/elyui",
-  "version": "0.5.0",
-  "description": "A developer-friendly Angular Material. Minimalist components, themeable with plain CSS variables.",
+  "version": "0.5.1",
+  "description": "Developer-friendly Angular UI components. Minimalist, themeable with plain CSS variables.",
   "license": "MIT",
   "sideEffects": false,
   "keywords": ["angular", "components", "ui", "material", "design-system"],
