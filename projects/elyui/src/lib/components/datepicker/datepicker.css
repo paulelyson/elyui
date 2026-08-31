@@ -1,0 +1,177 @@
+/*
+ * A native <input type="date">, styled to sit alongside Input and Dropdown.
+ *
+ * Only the closed control is ours. The calendar popup, the displayed date
+ * format, and the calendar icon are all drawn by the browser and differ
+ * between Chrome, Firefox and Safari — that is the deliberate trade for
+ * getting a real date picker, keyboard entry, screen-reader support and native
+ * mobile date wheels with no overlay code and no date adapter.
+ *
+ * The value is always ISO `yyyy-mm-dd` regardless of what the browser shows,
+ * which is why no format conversion helper is needed.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+/*
+ * width="auto" — shrink to content. `width: fit-content` rather than
+ * `display: inline-block`, because flex and grid items are blockified by the
+ * spec and would silently undo an inline-block host.
+ */
+:host(.width-auto) {
+  width: fit-content;
+}
+
+:host(.width-auto) .field__box {
+  width: auto;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control {
+  flex: 1;
+  /* Lets the input shrink below its intrinsic size inside a flex row. */
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+/*
+ * Tint the browser's calendar button to match the field. WebKit-only — Firefox
+ * exposes no equivalent hook, so it keeps its own indicator. Cosmetic on both.
+ */
+.field__control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.field__control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ================================
+  Sizes — same scale as Input, Textarea and Dropdown
+  ================================ */
+.field__box.xs {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.field__box.sm {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.field__box.md {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+  border-radius: var(--border-radius-md);
+}
+
+.field__box.lg {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__box.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__box.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__box.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__box.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__box.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__box.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+/* :focus-within, not :focus — the focusable element is the inner input. */
+.field__box:focus-within {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States
+  ================================ */
+.field__box.is-disabled {
+  opacity: 0.6;
+}
+
+.field__box.is-disabled .field__control {
+  cursor: not-allowed;
+}
+
+/*
+ * `readonly` blocks typing, but most browsers still open the calendar from the
+ * indicator — use `disabled` when the value must be fully locked.
+ */
+.field__box.is-readonly {
+  background: transparent;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie —
+  both are two-class selectors, so source order decides.
+  ================================ */
+.field__box.borderless {
+  border-color: transparent;
+}
+
+.field__box.borderless:focus-within {
+  border-color: var(--field-accent);
+}
+
+.field__box.radiusless {
+  border-radius: 0;
+}

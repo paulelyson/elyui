@@ -88,6 +88,30 @@ genuinely extend. Prefer the former unless another component needs `xl`.
 
 ---
 
+## 5. Field CSS is duplicated across five components
+
+**Severity:** low (no user-facing symptom yet) · **Components:** `TextInput`, `Textarea`, `Dropdown`, `Datepicker`, `DateRangePicker` · **Status:** tech debt
+
+All five carry a near-identical ~120 lines of CSS: `.field__label`, `.field__tag`, `.field__box`,
+the four size classes, the six variant classes, `:focus-within`, and the `borderless`/`radiusless`
+overrides. They were duplicated deliberately — extracting shared styles mid-migration would have
+meant refactoring already-published components — but the copies will drift.
+
+Drift here is not hypothetical: this project has already shipped **five** silently-dead
+`var(--…)` references (`--fornt-size-sm`, `--color-text-gray`, `--color-text-primary-strong`,
+`--color-border-primary-active`, `--font-size-xl`). A typo in one copy of the field CSS fails the
+same way — no error, no warning, just a style that never applies.
+
+**Fix options, in rough order of preference:**
+
+1. A shared `field.css` imported by each component's stylesheet (`@import` resolves in
+   ng-packagr), keeping encapsulation intact.
+2. A `.ely-field` block in the global `elyui.css`, with components using those class names. Less
+   encapsulated, but zero duplication.
+
+Worth doing before the remaining field-shaped components (`autocomplete`, `file-input`) land and
+make it seven copies.
+
 ## Grouping for a release
 
 Issues **2, 3, and 4** are small, independent, and ready — they would ride together in a single

@@ -6,6 +6,41 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Datepicker ────────────────────────────────────────────────────────
+  datepickerBasic: `<!-- value is always ISO yyyy-mm-dd, whatever the browser displays. -->
+<ely-datepicker label="Borrowed on" [(ngModel)]="borrowedOn" />
+
+// In your component:
+borrowedOn: string = '2026-12-25';`,
+
+  datepickerBounds: `<!-- min and max are ISO strings; the browser greys out the rest. -->
+<ely-datepicker label="Within 2026" min="2026-01-01" max="2026-12-31" />`,
+
+  datepickerSizes: `<ely-datepicker label="Extra small" size="xs" />
+<ely-datepicker label="Small" size="sm" />
+<ely-datepicker label="Medium" size="md" />
+<ely-datepicker label="Large" size="lg" />`,
+
+  datepickerStates: `<ely-datepicker label="Danger" variant="danger" />
+<ely-datepicker label="Seamless" [hasBorder]="false" />
+<ely-datepicker label="Disabled" [disabled]="true" value="2026-12-25" />`,
+
+  datepickerRange: `<!-- A separate component: one accessor, one value shape.
+     The two ends cross-wire their min/max, so an invalid
+     range cannot be selected in the first place. -->
+<ely-date-range-picker label="Borrow period" [(ngModel)]="period" />
+
+// In your component:
+period: DateRange = { start: '', end: '' };`,
+
+  datepickerRangeBounds: `<ely-date-range-picker
+  label="Within 2026"
+  startLabel="Start"
+  endLabel="End"
+  min="2026-01-01"
+  max="2026-12-31"
+  [(ngModel)]="period" />`,
+
   // ── Dropdown ──────────────────────────────────────────────────────────
   dropdownBasic: `<!-- options accepts a plain string[] ... -->
 <ely-dropdown label="Condition" placeholder="Select..." [options]="conditions" />

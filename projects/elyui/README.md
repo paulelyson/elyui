@@ -295,7 +295,7 @@ The full token list is short and readable — worth skimming [`styles/elyui.css`
 
 ## Field width and layout
 
-Form-field components (`Input`, `Textarea`, `Dropdown`) are **fluid by default** — the host is `display: block`, so a field fills whatever container you put it in. No wrapper div needed:
+Form-field components (`Input`, `Textarea`, `Dropdown`, `Datepicker`, `DateRangePicker`) are **fluid by default** — the host is `display: block`, so a field fills whatever container you put it in. No wrapper div needed:
 
 ```html
 <ely-textarea label="Remarks" />
@@ -320,7 +320,7 @@ Fields set `box-sizing: border-box` on themselves, so padding and borders never 
 
 ## Components
 
-`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `VerticalStepper` · `TitleSection`
+`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Datepicker` · `DateRangePicker` · `VerticalStepper` · `TitleSection`
 
 Most accept:
 

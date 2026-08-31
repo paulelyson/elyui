@@ -219,6 +219,57 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Datepicker</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A native <code>&lt;input type="date"&gt;</code>. The value is always ISO
+    <code>yyyy-mm-dd</code> no matter what the browser displays, so there's no date adapter and no
+    format conversion. The calendar popup, the displayed format and the calendar icon are
+    browser-drawn and differ between Chrome, Firefox and Safari — the trade for a real picker with
+    keyboard entry, screen-reader support and native mobile date wheels.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.datepickerBasic" [stack]="true">
+    <ely-datepicker label="Borrowed on" [(ngModel)]="borrowedOn" />
+    <span class="event-log">{{ borrowedOn || 'pick a date' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Min / max" [code]="snippets.datepickerBounds" [stack]="true">
+    <ely-datepicker label="Within 2026" min="2026-01-01" max="2026-12-31" />
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.datepickerSizes" [stack]="true">
+    <ely-datepicker label="Extra small" size="xs" />
+    <ely-datepicker label="Small" size="sm" />
+    <ely-datepicker label="Medium" size="md" />
+    <ely-datepicker label="Large" size="lg" />
+  </app-code-example>
+
+  <app-code-example label="Variants and states" [code]="snippets.datepickerStates" [stack]="true">
+    <ely-datepicker label="Danger" variant="danger" />
+    <ely-datepicker label="Seamless" [hasBorder]="false" />
+    <ely-datepicker label="Disabled" [disabled]="true" value="2026-12-25" />
+  </app-code-example>
+
+  <app-code-example label="Range" [code]="snippets.datepickerRange" [stack]="true">
+    <ely-date-range-picker label="Borrow period" [(ngModel)]="period" />
+    <span class="event-log">{{ period.start || '—' }} → {{ period.end || '—' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Range with bounds" [code]="snippets.datepickerRangeBounds" [stack]="true">
+    <ely-date-range-picker
+      label="Within 2026"
+      startLabel="Start"
+      endLabel="End"
+      min="2026-01-01"
+      max="2026-12-31"
+      [(ngModel)]="boundedPeriod" />
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Dropdown</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

@@ -1,0 +1,58 @@
+@if (label || tag) {
+  <span class="field__label">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </span>
+}
+
+<div class="range" [ngClass]="[size]">
+  <div class="range__part">
+    <label class="range__sublabel" [attr.for]="id + '-start'">{{ startLabel }}</label>
+    <div
+      class="field__box"
+      [ngClass]="[size, variant]"
+      [class.borderless]="!hasBorder"
+      [class.radiusless]="!hasRadius"
+      [class.is-disabled]="disabled"
+    >
+      <input
+        class="field__control"
+        type="date"
+        [id]="id + '-start'"
+        [value]="value.start"
+        [attr.min]="min || null"
+        [attr.max]="startMax || null"
+        [disabled]="disabled"
+        (input)="onStartChange($any($event.target).value)"
+        (blur)="onBlur()"
+      />
+    </div>
+  </div>
+
+  <div class="range__part">
+    <label class="range__sublabel" [attr.for]="id + '-end'">{{ endLabel }}</label>
+    <div
+      class="field__box"
+      [ngClass]="[size, variant]"
+      [class.borderless]="!hasBorder"
+      [class.radiusless]="!hasRadius"
+      [class.is-disabled]="disabled"
+    >
+      <input
+        class="field__control"
+        type="date"
+        [id]="id + '-end'"
+        [value]="value.end"
+        [attr.min]="endMin || null"
+        [attr.max]="max || null"
+        [disabled]="disabled"
+        (input)="onEndChange($any($event.target).value)"
+        (blur)="onBlur()"
+      />
+    </div>
+  </div>
+</div>

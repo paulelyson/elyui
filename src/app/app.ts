@@ -7,6 +7,9 @@ import {
   Button,
   Toggle,
   SegmentedControl,
+  Datepicker,
+  DateRangePicker,
+  DateRange,
   Dropdown,
   DropdownOption,
   TextInput,
@@ -31,6 +34,8 @@ import { SNIPPETS } from './demo-snippets';
     Button,
     Toggle,
     SegmentedControl,
+    Datepicker,
+    DateRangePicker,
     Dropdown,
     TextInput,
     Textarea,
@@ -64,6 +69,11 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Datepicker demos.
+  protected borrowedOn: string = '2026-12-25';
+  protected period: DateRange = { start: '', end: '' };
+  protected boundedPeriod: DateRange = { start: '', end: '' };
 
   // Dropdown demos.
   protected readonly conditions: string[] = ['Good', 'Damaged', 'Under repair'];

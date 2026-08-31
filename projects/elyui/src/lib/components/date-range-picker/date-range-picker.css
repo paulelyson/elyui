@@ -1,0 +1,172 @@
+/*
+ * Two native <input type="date"> fields sharing one ControlValueAccessor.
+ *
+ * The source packed single-date and range modes into one component behind a
+ * `type` input, which is what broke its accessor: one `writeValue` expecting a
+ * string, one change path emitting an object. Splitting them means each
+ * component has exactly one value shape.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+:host(.width-auto) {
+  width: fit-content;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+/*
+ * The two ends sit side by side and share the width evenly. `min-width: 0` is
+ * required — without it a flex item refuses to shrink below its content size,
+ * and a date input's intrinsic width is wide enough to overflow narrow parents.
+ */
+.range {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap-lg);
+}
+
+.range__part {
+  flex: 1;
+  min-width: 0;
+}
+
+.range__sublabel {
+  display: block;
+  margin-bottom: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+.field__control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.field__control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ================================
+  Sizes — same scale as every other field
+  ================================ */
+.field__box.xs {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.field__box.sm {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.field__box.md {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+  border-radius: var(--border-radius-md);
+}
+
+.field__box.lg {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__box.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__box.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__box.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__box.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__box.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__box.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+.field__box:focus-within {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States
+  ================================ */
+.field__box.is-disabled {
+  opacity: 0.6;
+}
+
+.field__box.is-disabled .field__control {
+  cursor: not-allowed;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie.
+  ================================ */
+.field__box.borderless {
+  border-color: transparent;
+}
+
+.field__box.borderless:focus-within {
+  border-color: var(--field-accent);
+}
+
+.field__box.radiusless {
+  border-radius: 0;
+}

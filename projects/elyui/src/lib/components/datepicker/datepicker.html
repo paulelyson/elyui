@@ -1,0 +1,32 @@
+@if (label || tag) {
+  <label class="field__label" [attr.for]="id">
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+    @if (tag) {
+      <span class="field__tag">{{ tag }}</span>
+    }
+  </label>
+}
+
+<div
+  class="field__box"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.radiusless]="!hasRadius"
+  [class.is-disabled]="disabled"
+  [class.is-readonly]="readonly"
+>
+  <input
+    class="field__control"
+    type="date"
+    [id]="id"
+    [value]="value"
+    [attr.min]="min || null"
+    [attr.max]="max || null"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    (input)="onInput($any($event.target).value)"
+    (blur)="onBlur()"
+  />
+</div>
