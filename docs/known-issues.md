@@ -112,6 +112,30 @@ same way — no error, no warning, just a style that never applies.
 Worth doing before the remaining field-shaped components (`autocomplete`, `file-input`) land and
 make it seven copies.
 
+## 6. Autocomplete's panel is clipped by `overflow: hidden` ancestors
+
+**Severity:** medium · **Component:** `Autocomplete` · **Status:** known limitation, documented
+
+The suggestion panel is absolutely positioned inside the component rather than portaled to the
+body. Two consequences:
+
+- an ancestor with `overflow: hidden` **clips** it — raising `z-index` does nothing, because the
+  clipping happens before painting
+- it does not flip upward when the field sits near the bottom of the viewport
+
+This is not theoretical: it broke on the very first render, because the demo's own
+`.example` wrapper had `overflow: hidden`. That wrapper has been fixed, and the constraint is
+documented in the published README — but any consumer putting an autocomplete inside a card,
+dialog, or scroll container with hidden overflow will hit it.
+
+**Fix:** port the panel to `@angular/cdk/overlay`, which is already a peer dependency. It handles
+viewport-aware flipping, scroll strategies, and escaping clipping ancestors. The trade is that the
+panel then renders outside the component's view encapsulation, so its CSS has to move to a global
+stylesheet — the same constraint that applies to `Snackbar`.
+
+Deferred deliberately: the hand-rolled version was chosen to avoid a dependency, and the limitation
+is acceptable in ordinary form layouts.
+
 ## Grouping for a release
 
 Issues **2, 3, and 4** are small, independent, and ready — they would ride together in a single

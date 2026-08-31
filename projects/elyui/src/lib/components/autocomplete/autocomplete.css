@@ -1,0 +1,229 @@
+/*
+ * A hand-rolled combobox — no Angular Material, no CDK overlay.
+ *
+ * The panel is absolutely positioned inside `.ac`, which is the positioning
+ * context. Two consequences worth knowing:
+ *   - it is clipped by an ancestor with `overflow: hidden`
+ *   - it does not flip upward near the viewport bottom
+ * Both are acceptable in ordinary form layouts. A CDK overlay is the upgrade
+ * path if this ever needs to live inside a scroll container or a dialog.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+:host(.width-auto) {
+  width: fit-content;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--gap-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.field__tag {
+  margin-left: var(--gap-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-gray-light);
+}
+
+.ac {
+  position: relative;
+  width: 100%;
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--gap-md);
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field__control {
+  flex: 1;
+  /* Lets the input shrink below its intrinsic size inside a flex row. */
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+.field__control::placeholder {
+  color: var(--color-text-gray-light);
+}
+
+/*
+ * Deliberately NOT `pointer-events: none` — unlike Dropdown's chevron, this one
+ * is an interactive toggle, so it has to receive its own clicks.
+ */
+.field__chevron {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ================================
+  Panel
+  ================================ */
+.ac__panel {
+  position: absolute;
+  top: calc(100% + var(--gap-xs));
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: var(--gap-xs);
+  max-height: 15rem;
+  overflow-y: auto;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--color-border-gray-idle);
+  border-radius: var(--border-radius-sm);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+}
+
+.ac__option {
+  padding: var(--padding-sm);
+  border-radius: var(--border-radius-xs);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ac__option:hover,
+.ac__option.is-active {
+  background: var(--color-bg-gray-idle);
+}
+
+.ac__option.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ac__option.is-disabled:hover {
+  background: transparent;
+}
+
+.ac__empty {
+  padding: var(--padding-sm);
+  color: var(--color-text-gray-light);
+}
+
+.ac__panel.xs {
+  font-size: var(--font-size-xs);
+}
+
+.ac__panel.sm {
+  font-size: var(--font-size-sm);
+}
+
+.ac__panel.md {
+  font-size: var(--font-size-md);
+}
+
+.ac__panel.lg {
+  font-size: var(--font-size-lg);
+}
+
+/* ================================
+  Sizes — same scale as every other field
+  ================================ */
+.field__box.xs {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.field__box.sm {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.field__box.md {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+  border-radius: var(--border-radius-md);
+}
+
+.field__box.lg {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* ================================
+  Variants — expose --field-accent for the focus rules to consume
+  ================================ */
+.field__box.neutral {
+  --field-accent: var(--color-border-gray-idle);
+}
+
+.field__box.primary {
+  --field-accent: var(--color-border-primary-idle);
+}
+
+.field__box.accent {
+  --field-accent: var(--color-border-accent-idle);
+}
+
+.field__box.success {
+  --field-accent: var(--color-border-success-idle);
+}
+
+.field__box.warning {
+  --field-accent: var(--color-border-warning-idle);
+}
+
+.field__box.danger {
+  --field-accent: var(--color-border-danger-idle);
+}
+
+.field__box:focus-within {
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 2px var(--field-accent);
+}
+
+/* ================================
+  States
+  ================================ */
+.field__box.is-disabled {
+  opacity: 0.6;
+}
+
+.field__box.is-disabled .field__control {
+  cursor: not-allowed;
+}
+
+.field__box.is-readonly {
+  background: transparent;
+}
+
+/* ================================
+  Border / radius overrides.
+  Placed after the size rules so they win the same-specificity cascade tie.
+  ================================ */
+.field__box.borderless {
+  border-color: transparent;
+}
+
+.field__box.borderless:focus-within {
+  border-color: var(--field-accent);
+}
+
+.field__box.radiusless {
+  border-radius: 0;
+}

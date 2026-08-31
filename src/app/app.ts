@@ -7,6 +7,8 @@ import {
   Button,
   Toggle,
   SegmentedControl,
+  Autocomplete,
+  AutocompleteOption,
   Datepicker,
   DateRangePicker,
   DateRange,
@@ -34,6 +36,7 @@ import { SNIPPETS } from './demo-snippets';
     Button,
     Toggle,
     SegmentedControl,
+    Autocomplete,
     Datepicker,
     DateRangePicker,
     Dropdown,
@@ -69,6 +72,22 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Autocomplete demos.
+  protected readonly equipment: string[] = [
+    'Laptop — Dell',
+    'Laptop — HP',
+    'Laptop stand',
+    'Monitor',
+    'Keyboard',
+    'Projector',
+  ];
+  protected readonly conditionOptions: AutocompleteOption[] = [
+    { value: 'GOOD', label: 'Good' },
+    { value: 'DAMAGED', label: 'Damaged' },
+    { value: 'REPAIR', label: 'Under repair', disabled: true },
+  ];
+  protected readonly equipmentControl: FormControl<string | null> = new FormControl('');
 
   // Datepicker demos.
   protected borrowedOn: string = '2026-12-25';

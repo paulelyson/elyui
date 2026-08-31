@@ -6,6 +6,43 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Autocomplete ──────────────────────────────────────────────────────
+  autocompleteBasic: `<ely-autocomplete label="Equipment" [options]="equipment"
+                  (optionSelected)="pick($event)" />
+
+// In your component:
+equipment: string[] = ['Laptop — Dell', 'Laptop — HP', 'Laptop stand', 'Monitor', 'Keyboard'];`,
+
+  autocompleteOptions: `<!-- AutocompleteOption[] when the value differs from what's shown. -->
+<ely-autocomplete label="Condition" [options]="conditionOptions" />
+
+// In your component:
+conditionOptions: AutocompleteOption[] = [
+  { value: 'GOOD', label: 'Good' },
+  { value: 'DAMAGED', label: 'Damaged' },
+  { value: 'REPAIR', label: 'Under repair', disabled: true },
+];`,
+
+  autocompleteKeyboard: `<!-- ArrowDown / ArrowUp move the highlight (wrapping, skipping
+     disabled entries), Enter selects, Escape closes.
+     Clicking outside closes too. -->
+<ely-autocomplete label="Try the keyboard" [options]="equipment" />`,
+
+  autocompleteEmpty: `<!-- Type something with no match to see this. -->
+<ely-autocomplete label="Equipment" emptyMessage="Nothing found"
+                  [options]="equipment" />`,
+
+  autocompleteStates: `<ely-autocomplete label="Danger" variant="danger" [options]="equipment" />
+<ely-autocomplete label="Seamless" [hasBorder]="false" [options]="equipment" />
+<ely-autocomplete label="Disabled" [disabled]="true" [options]="equipment" />`,
+
+  autocompleteBinding: `<ely-autocomplete label="Equipment" [formControl]="equipmentControl"
+                  [options]="equipment" />
+
+// Selection is strict: typing free text clears the value until
+// a real option is chosen, so the control never holds a stale
+// value while the field shows something else.`,
+
   // ── Datepicker ────────────────────────────────────────────────────────
   datepickerBasic: `<!-- value is always ISO yyyy-mm-dd, whatever the browser displays. -->
 <ely-datepicker label="Borrowed on" [(ngModel)]="borrowedOn" />

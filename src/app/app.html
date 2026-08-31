@@ -219,6 +219,55 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Autocomplete</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A hand-rolled combobox — no <code>MatAutocomplete</code>, no CDK overlay. Full keyboard support
+    (arrows wrap and skip disabled entries, Enter selects, Escape closes), proper
+    <code>combobox</code>/<code>listbox</code> ARIA roles, and an empty state. The panel is
+    absolutely positioned, so it's clipped by an <code>overflow: hidden</code> ancestor and won't
+    flip up near the viewport bottom — fine in ordinary forms.
+  </p>
+
+  <app-code-example label="Basic — string[]" [code]="snippets.autocompleteBasic" [stack]="true">
+    <ely-autocomplete
+      label="Equipment"
+      placeholder="Start typing..."
+      [options]="equipment"
+      (optionSelected)="onEvent('autocomplete', 'optionSelected', $event)" />
+    <span class="event-log">{{ eventLog['autocomplete'] || 'pick an option to emit' }}</span>
+  </app-code-example>
+
+  <app-code-example label="AutocompleteOption[]" [code]="snippets.autocompleteOptions" [stack]="true">
+    <ely-autocomplete label="Condition" placeholder="Search..." [options]="conditionOptions" />
+  </app-code-example>
+
+  <app-code-example label="Keyboard" [code]="snippets.autocompleteKeyboard" [stack]="true">
+    <ely-autocomplete label="Try the keyboard" placeholder="Focus, then press ↓" [options]="equipment" />
+  </app-code-example>
+
+  <app-code-example label="Empty state" [code]="snippets.autocompleteEmpty" [stack]="true">
+    <ely-autocomplete label="Equipment" emptyMessage="Nothing found" placeholder="Type xyz" [options]="equipment" />
+  </app-code-example>
+
+  <app-code-example label="Variants and states" [code]="snippets.autocompleteStates" [stack]="true">
+    <ely-autocomplete label="Danger" variant="danger" [options]="equipment" />
+    <ely-autocomplete label="Seamless" [hasBorder]="false" [options]="equipment" />
+    <ely-autocomplete label="Disabled" [disabled]="true" [options]="equipment" />
+  </app-code-example>
+
+  <app-code-example label="Binding — [formControl]" [code]="snippets.autocompleteBinding" [stack]="true">
+    <ely-autocomplete label="Equipment" [formControl]="equipmentControl" [options]="equipment" />
+    <span class="event-log">
+      value: {{ equipmentControl.value || '—' }} ·
+      {{ equipmentControl.touched ? 'touched' : 'untouched' }}
+    </span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Datepicker</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

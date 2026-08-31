@@ -295,7 +295,7 @@ The full token list is short and readable — worth skimming [`styles/elyui.css`
 
 ## Field width and layout
 
-Form-field components (`Input`, `Textarea`, `Dropdown`, `Datepicker`, `DateRangePicker`) are **fluid by default** — the host is `display: block`, so a field fills whatever container you put it in. No wrapper div needed:
+Form-field components (`Input`, `Textarea`, `Dropdown`, `Autocomplete`, `Datepicker`, `DateRangePicker`) are **fluid by default** — the host is `display: block`, so a field fills whatever container you put it in. No wrapper div needed:
 
 ```html
 <ely-textarea label="Remarks" />
@@ -318,9 +318,15 @@ ely-textarea.quantity { width: 220px; }
 
 Fields set `box-sizing: border-box` on themselves, so padding and borders never push them past the width you gave them — you don't need a global reset for this to work.
 
+### One caveat for `Autocomplete`
+
+Its suggestion panel is absolutely positioned rather than portaled to the body, which means **an ancestor with `overflow: hidden` will clip it**. If the panel appears cut off, that's the cause — raising `z-index` will not help, because the clipping happens before painting.
+
+Give the containing element `overflow: visible`, or enough room for the panel to open into. The same limitation means the panel won't flip upward when the field sits near the bottom of the viewport.
+
 ## Components
 
-`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Datepicker` · `DateRangePicker` · `VerticalStepper` · `TitleSection`
+`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` · `DateRangePicker` · `VerticalStepper` · `TitleSection`
 
 Most accept:
 
@@ -331,15 +337,36 @@ Most accept:
 
 Nothing is forced on you. Don't want the focus glow? `[hasFocusGlow]="false"`. Don't want the border? `[hasBorder]="false"`. The library has opinions, not rules.
 
-## Roadmap
+### Autocomplete
 
-Form controls are next, and they're where this gets properly satisfying. The autocomplete in the app this library was extracted from is **23 lines of template** plus ~150 lines of `FormControl` / `valueChanges` / `displayWith` / CVA wiring. The goal:
+The one that started this. In Angular Material an autocomplete is **23 lines of template**:
 
 ```html
-<ely-autocomplete label="Equipment" [options]="options" (optionselected)="pick($event)" />
+<mat-form-field [floatLabel]="floatLabel" [appearance]="appearance">
+  <mat-label>Equipment</mat-label>
+  <input matInput type="text" [formControl]="myControl" [matAutocomplete]="auto" ... />
+  <mat-autocomplete [displayWith]="displayFn" autoActiveFirstOption #auto="matAutocomplete"
+                    (optionSelected)="onOptionSelected($event)">
+    @for (option of filteredOptions | async; track option.value) {
+      <mat-option [value]="option">{{ option.view }}</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>
 ```
 
-Not shipped yet — coming in a future release, alongside `input`, `textarea`, `dropdown`, `datepicker`, and `tab`.
+...backed by a `FormControl`, a `valueChanges` pipe, a filter function, a `displayWith`, and three module imports.
+
+**elyui:**
+
+```html
+<ely-autocomplete label="Equipment" [options]="options" (optionSelected)="pick($event)" />
+```
+
+Same filtering, same keyboard navigation, same ARIA roles. One line.
+
+## Roadmap
+
+Still to come: `tab`, `file-input`, `avatar`, `empty-placeholder`, and a `data-row` layout piece.
 
 ## Status
 
