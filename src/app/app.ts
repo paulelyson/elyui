@@ -9,6 +9,8 @@ import {
   SegmentedControl,
   Autocomplete,
   AutocompleteOption,
+  DataRow,
+  RowColumnConfig,
   Datepicker,
   DateRangePicker,
   DateRange,
@@ -37,6 +39,7 @@ import { SNIPPETS } from './demo-snippets';
     Toggle,
     SegmentedControl,
     Autocomplete,
+    DataRow,
     Datepicker,
     DateRangePicker,
     Dropdown,
@@ -72,6 +75,81 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Data row demos.
+  protected readonly dataRows: { id: number; columns: RowColumnConfig[] }[] = [
+    {
+      id: 1,
+      columns: [
+        { id: 1, type: 'image', header: '', weight: 0.4 },
+        {
+          id: 2,
+          type: 'title',
+          header: 'Equipment',
+          weight: 2,
+          content: 'Laptop — Dell',
+          subtitle: 'SN-004821',
+        },
+        { id: 3, type: 'text', header: 'Location', content: 'Lab 2' },
+        { id: 4, type: 'badge', header: 'Status', variant: 'success', content: ['Available'] },
+        {
+          id: 5,
+          type: 'action',
+          header: '',
+          actions: [
+            { name: 'Edit', icon: 'edit' },
+            { name: 'Delete', icon: 'delete', variant: 'danger' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 2,
+      columns: [
+        { id: 1, type: 'image', header: '', weight: 0.4 },
+        {
+          id: 2,
+          type: 'title',
+          header: 'Equipment',
+          weight: 2,
+          content: 'Projector — Epson',
+          subtitle: 'SN-001204',
+        },
+        { id: 3, type: 'text', header: 'Location', content: 'AV Room' },
+        { id: 4, type: 'badge', header: 'Status', variant: 'warning', content: ['Borrowed'] },
+        {
+          id: 5,
+          type: 'action',
+          header: '',
+          actions: [
+            { name: 'Edit', icon: 'edit' },
+            { name: 'Delete', icon: 'delete', variant: 'danger' },
+          ],
+        },
+      ],
+    },
+  ];
+
+  protected readonly actionRow: RowColumnConfig[] = [
+    { id: 1, type: 'title', header: 'Item', weight: 2, content: 'Monitor — LG' },
+    {
+      id: 2,
+      type: 'action',
+      header: 'Actions',
+      weight: 2,
+      actions: [
+        { type: 'button', name: 'Edit', icon: 'edit' },
+        { type: 'icon', name: 'archive', icon: 'archive', tooltip: 'Archive' },
+        { type: 'badge', name: 'Overdue', variant: 'danger' },
+      ],
+    },
+  ];
+
+  protected readonly sizeRow: RowColumnConfig[] = [
+    { id: 1, type: 'image', header: '', weight: 0.4 },
+    { id: 2, type: 'title', header: 'Equipment', weight: 2, content: 'Keyboard', subtitle: 'SN-9910' },
+    { id: 3, type: 'badge', header: 'Status', variant: 'accent', content: ['In stock'] },
+  ];
 
   // Autocomplete demos.
   protected readonly equipment: string[] = [

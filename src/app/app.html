@@ -219,6 +219,49 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Data Row</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A config-driven table row built on CSS grid — column widths come from each column's
+    <code>weight</code>. Composes <code>Badge</code>, <code>Button</code> and <code>Icon</code>.
+    Below 768px it reflows to a two-column card: image on the left, everything else stacked on the
+    right, header hidden.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.dataRowBasic" [stack]="true">
+    <div class="demo-rows">
+      @for (row of dataRows; track row.id) {
+        <ely-data-row
+          [columns]="row.columns"
+          [showHeader]="$first"
+          (actionClicked)="onEvent('dataRow', 'actionClicked', $event)" />
+      }
+    </div>
+    <span class="event-log">{{ eventLog['dataRow'] || 'click an action to emit' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Action types" [code]="snippets.dataRowActions" [stack]="true">
+    <div class="demo-rows">
+      <ely-data-row
+        [columns]="actionRow"
+        (actionClicked)="onEvent('dataRowActions', 'actionClicked', $event)" />
+    </div>
+    <span class="event-log">{{ eventLog['dataRowActions'] || 'try each action type' }}</span>
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.dataRowSizes" [stack]="true">
+    <div class="demo-rows">
+      <ely-data-row size="xs" [columns]="sizeRow" />
+      <ely-data-row size="sm" [columns]="sizeRow" />
+      <ely-data-row size="md" [columns]="sizeRow" />
+      <ely-data-row size="lg" [columns]="sizeRow" [hasDivider]="false" />
+    </div>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Autocomplete</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

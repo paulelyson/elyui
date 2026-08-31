@@ -1,0 +1,188 @@
+/*
+ * A responsive grid row. The column widths come from each column's `weight`,
+ * applied inline; everything else is driven by the size scale.
+ *
+ * The divider is a border on the host rather than a <mat-divider> element,
+ * which is what removed the last direct Angular Material dependency here.
+ */
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+:host(.has-divider) {
+  border-bottom: 1px solid var(--color-border-gray-idle);
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: var(--row-gap);
+  padding: var(--row-padding);
+}
+
+.row--header {
+  padding-bottom: var(--gap-sm);
+}
+
+.row__header-cell {
+  font-size: var(--row-header-font);
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--color-text-primary-default);
+}
+
+.col {
+  min-width: 0;
+}
+
+/* ================================
+  Image
+  ================================ */
+.col__image {
+  width: var(--row-image-size);
+  height: var(--row-image-size);
+  object-fit: cover;
+  border-radius: var(--border-radius-xs);
+}
+
+/*
+ * Drawn locally instead of fetching a remote placeholder. The source pointed
+ * at placehold.co, which meant a third-party network request for every empty
+ * image cell — not something a library should do on a consumer's behalf.
+ */
+.col__image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-gray-idle);
+  border: 1px solid var(--color-border-gray-idle);
+}
+
+/* ================================
+  Title
+  ================================ */
+.col--title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.col__title {
+  font-size: var(--row-title-font);
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--color-text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.col__subtitle {
+  font-size: var(--row-body-font);
+  font-style: italic;
+  color: var(--color-text-gray-light);
+}
+
+/* ================================
+  Text and badges
+  ================================ */
+.col--text,
+.col--badge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  align-items: flex-start;
+  font-size: var(--row-body-font);
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+/* ================================
+  Actions
+  ================================ */
+.col--action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  align-items: flex-start;
+}
+
+/* ================================
+  Sizes
+  ================================ */
+.row.xs {
+  --row-gap: var(--gap-md);
+  --row-padding: 0.75rem;
+  --row-image-size: 32px;
+  --row-header-font: var(--font-size-xs);
+  --row-title-font: var(--font-size-sm);
+  --row-body-font: var(--font-size-xs);
+}
+
+.row.sm {
+  --row-gap: var(--gap-lg);
+  --row-padding: 1rem;
+  --row-image-size: 40px;
+  --row-header-font: var(--font-size-xs);
+  --row-title-font: var(--font-size-md);
+  --row-body-font: var(--font-size-sm);
+}
+
+.row.md {
+  --row-gap: 12px;
+  --row-padding: 1.25rem;
+  --row-image-size: 50px;
+  --row-title-font: var(--font-size-lg);
+  --row-header-font: var(--font-size-sm);
+  --row-body-font: var(--font-size-md);
+}
+
+.row.lg {
+  --row-gap: 15px;
+  --row-padding: 1.5rem;
+  --row-image-size: 60px;
+  --row-header-font: var(--font-size-md);
+  --row-title-font: var(--font-size-lg);
+  --row-body-font: var(--font-size-md);
+}
+
+/* ================================
+  Responsive reflow.
+  Below 768px the grid collapses to two columns: the image stays in column one,
+  everything else stacks in column two. The header is hidden because its
+  columns no longer line up with anything.
+  ================================ */
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: auto 1fr !important;
+    grid-auto-rows: auto;
+    gap: var(--gap-md) var(--gap-lg);
+  }
+
+  .row--header {
+    display: none;
+  }
+
+  .col--image {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .col--title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .col:not(.col--image):not(.col--title) {
+    grid-column: 2;
+  }
+
+  .col--badge,
+  .col--action {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}

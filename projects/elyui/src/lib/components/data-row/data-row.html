@@ -1,0 +1,86 @@
+@if (showHeader) {
+  <div class="row row--header" [ngClass]="[size]" [style.grid-template-columns]="gridTemplateColumns">
+    @for (column of columns; track column.id) {
+      <div class="row__header-cell">{{ column.header }}</div>
+    }
+  </div>
+}
+
+<div class="row" [ngClass]="[size]" [style.grid-template-columns]="gridTemplateColumns">
+  @for (column of columns; track column.id) {
+    @switch (column.type) {
+      @case ('image') {
+        <div class="col col--image">
+          @if (column.image || placeholderImage) {
+            <img class="col__image" [src]="column.image || placeholderImage" alt="" />
+          } @else {
+            <div class="col__image col__image--empty">
+              <ely-icon name="image" [size]="size" variant="neutral" [clickable]="false" />
+            </div>
+          }
+        </div>
+      }
+
+      @case ('title') {
+        <div class="col col--title">
+          <span class="col__title">{{ column.content }}</span>
+          @if (column.subtitle) {
+            <span class="col__subtitle">{{ column.subtitle }}</span>
+          }
+        </div>
+      }
+
+      @case ('text') {
+        <div class="col col--text">
+          @for (line of asArray(column.content); track line) {
+            <span>{{ line }}</span>
+          }
+        </div>
+      }
+
+      @case ('badge') {
+        <div class="col col--badge">
+          @for (entry of asArray(column.content); track entry) {
+            <ely-badge [size]="size" [variant]="column.variant || 'neutral'">{{ entry }}</ely-badge>
+          }
+        </div>
+      }
+
+      @case ('action') {
+        <div class="col col--action">
+          @for (action of column.actions; track $index) {
+            @switch (action.type) {
+              @case ('icon') {
+                <ely-icon
+                  [name]="action.icon || action.name"
+                  [size]="action.size || size"
+                  [variant]="action.variant || 'neutral'"
+                  [tooltip]="action.tooltip || ''"
+                  (iconclicked)="onActionClicked(action.name)"
+                />
+              }
+              @case ('badge') {
+                <ely-badge [size]="action.size || size" [variant]="action.variant || 'neutral'">
+                  {{ action.name }}
+                </ely-badge>
+              }
+              @default {
+                <ely-button
+                  [size]="action.size || size"
+                  [appearance]="action.appearance || 'link'"
+                  [variant]="action.variant || 'neutral'"
+                  [icon]="action.icon || ''"
+                  [action]="action.name"
+                  [tooltip]="action.tooltip || ''"
+                  (btnclicked)="onActionClicked($event)"
+                >
+                  {{ action.name }}
+                </ely-button>
+              }
+            }
+          }
+        </div>
+      }
+    }
+  }
+</div>

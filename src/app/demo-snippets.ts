@@ -6,6 +6,41 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Data row ──────────────────────────────────────────────────────────
+  dataRowBasic: `<!-- showHeader on the first row only; the rest inherit the
+     column widths from their own weights. -->
+@for (item of items; track item.id) {
+  <ely-data-row
+    [columns]="item.columns"
+    [showHeader]="$first"
+    (actionClicked)="onAction($event)" />
+}
+
+// In your component:
+columns: RowColumnConfig[] = [
+  { id: 1, type: 'image', header: '', weight: 0.4, image: '...' },
+  { id: 2, type: 'title', header: 'Equipment', weight: 2,
+    content: 'Laptop — Dell', subtitle: 'SN-004821' },
+  { id: 3, type: 'text', header: 'Location', content: 'Lab 2' },
+  { id: 4, type: 'badge', header: 'Status', variant: 'success', content: ['Available'] },
+  { id: 5, type: 'action', header: '', actions: [
+    { name: 'Edit', icon: 'edit' },
+    { name: 'Delete', icon: 'delete', variant: 'danger' },
+  ]},
+];`,
+
+  dataRowActions: `<!-- Three action types. 'button' is the default. -->
+{ id: 5, type: 'action', header: '', actions: [
+  { type: 'button', name: 'Edit', icon: 'edit' },
+  { type: 'icon',   name: 'archive', icon: 'archive', tooltip: 'Archive' },
+  { type: 'badge',  name: 'Overdue', variant: 'danger' },
+]}`,
+
+  dataRowSizes: `<ely-data-row size="xs" [columns]="columns" />
+<ely-data-row size="sm" [columns]="columns" />
+<ely-data-row size="md" [columns]="columns" />
+<ely-data-row size="lg" [columns]="columns" [hasDivider]="false" />`,
+
   // ── Autocomplete ──────────────────────────────────────────────────────
   autocompleteBasic: `<ely-autocomplete label="Equipment" [options]="equipment"
                   (optionSelected)="pick($event)" />

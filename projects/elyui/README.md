@@ -326,7 +326,7 @@ Give the containing element `overflow: visible`, or enough room for the panel to
 
 ## Components
 
-`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` · `DateRangePicker` · `VerticalStepper` · `TitleSection`
+`Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` · `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` · `DateRangePicker` · `DataRow` · `VerticalStepper` · `TitleSection`
 
 Most accept:
 
@@ -366,7 +366,7 @@ Same filtering, same keyboard navigation, same ARIA roles. One line.
 
 ## Roadmap
 
-Still to come: `tab`, `file-input`, `avatar`, `empty-placeholder`, and a `data-row` layout piece.
+Still to come: `tab`, `file-input`, `avatar`, and `empty-placeholder`.
 
 ## Status
 
