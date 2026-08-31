@@ -219,6 +219,45 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Tab</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A label-only tab strip — it reports which tab is active and you render the content. Hand-rolled
+    <code>&lt;button&gt;</code> elements with the full <code>tablist</code>/<code>tab</code> ARIA
+    pattern: roving tabindex, arrow keys to move (wrapping, skipping disabled), and Home/End to
+    jump. That keyboard model came free with <code>MatTabs</code>; dropping Material meant owning it.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.tabBasic" [stack]="true">
+    <ely-tab
+      [tabs]="['Details', 'History', 'Attachments']"
+      [(selected)]="activeTab"
+      (tabChange)="onEvent('tab', 'tabChange', $event)" />
+    <span class="event-log">
+      index {{ activeTab }} · {{ eventLog['tab'] || 'click or use arrow keys' }}
+    </span>
+  </app-code-example>
+
+  <app-code-example label="TabOption[] with icons" [code]="snippets.tabOptions" [stack]="true">
+    <ely-tab [tabs]="sections" [(selected)]="activeSection" />
+    <span class="event-log">index {{ activeSection }} — "Audit log" is disabled</span>
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.tabVariants" [stack]="true">
+    <ely-tab variant="accent" [tabs]="['One', 'Two', 'Three']" />
+    <ely-tab variant="primary" [tabs]="['One', 'Two', 'Three']" />
+    <ely-tab variant="danger" [tabs]="['One', 'Two', 'Three']" />
+  </app-code-example>
+
+  <app-code-example label="Stretch and rail" [code]="snippets.tabLayout" [stack]="true">
+    <ely-tab [stretch]="true" [tabs]="['One', 'Two', 'Three']" />
+    <ely-tab [hasBorder]="false" [tabs]="['One', 'Two', 'Three']" />
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>File Input</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

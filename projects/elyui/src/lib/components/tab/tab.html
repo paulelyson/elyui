@@ -1,0 +1,32 @@
+<!--
+  Roving tabindex: only the active tab sits in the tab order, so Tab moves past
+  the whole strip and the arrow keys move within it. This is the standard tabs
+  pattern, and it is what Angular Material was providing before.
+-->
+<div
+  class="tabs"
+  role="tablist"
+  [ngClass]="[size, variant]"
+  [class.borderless]="!hasBorder"
+  [class.stretch]="stretch"
+  (keydown)="onKeydown($event)"
+>
+  @for (tab of normalizedTabs; track tab.value; let i = $index) {
+    <button
+      #tabButton
+      class="tab"
+      type="button"
+      role="tab"
+      [attr.aria-selected]="i === selected"
+      [attr.tabindex]="i === selected ? 0 : -1"
+      [disabled]="tab.disabled"
+      [class.is-selected]="i === selected"
+      (click)="select(i)"
+    >
+      @if (tab.icon) {
+        <ely-icon [name]="tab.icon" [size]="size" [clickable]="false" />
+      }
+      <span>{{ tab.label }}</span>
+    </button>
+  }
+</div>

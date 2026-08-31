@@ -13,6 +13,8 @@ import {
   RowColumnConfig,
   FileInput,
   FileRejection,
+  Tab,
+  TabOption,
   Datepicker,
   DateRangePicker,
   DateRange,
@@ -43,6 +45,7 @@ import { SNIPPETS } from './demo-snippets';
     Autocomplete,
     DataRow,
     FileInput,
+    Tab,
     Datepicker,
     DateRangePicker,
     Dropdown,
@@ -78,6 +81,15 @@ export class App {
   protected remarks: string = '';
   protected readonly remarksControl: FormControl<string | null> = new FormControl('');
   protected note: string = '';
+
+  // Tab demos.
+  protected activeTab: number = 0;
+  protected activeSection: number = 0;
+  protected readonly sections: TabOption[] = [
+    { value: 'details', label: 'Details', icon: 'info' },
+    { value: 'history', label: 'History', icon: 'history' },
+    { value: 'audit', label: 'Audit log', icon: 'lock', disabled: true },
+  ];
 
   // File input demos.
   protected fileStatus: string = '';

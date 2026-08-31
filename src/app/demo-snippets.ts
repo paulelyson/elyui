@@ -6,6 +6,37 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Tab ───────────────────────────────────────────────────────────────
+  tabBasic: `<!-- A label-only strip: it reports which tab is active and you
+     render the content. Two-way binding works via [(selected)]. -->
+<ely-tab [tabs]="['Details', 'History', 'Attachments']"
+         [(selected)]="activeTab"
+         (tabChange)="onTab($event)" />
+
+@switch (activeTab) {
+  @case (0) { <p>Details…</p> }
+  @case (1) { <p>History…</p> }
+  @case (2) { <p>Attachments…</p> }
+}`,
+
+  tabOptions: `<!-- TabOption[] adds icons, distinct values, and disabling. -->
+<ely-tab [tabs]="sections" [(selected)]="activeSection" />
+
+// In your component:
+sections: TabOption[] = [
+  { value: 'details', label: 'Details', icon: 'info' },
+  { value: 'history', label: 'History', icon: 'history' },
+  { value: 'audit', label: 'Audit log', icon: 'lock', disabled: true },
+];`,
+
+  tabVariants: `<ely-tab variant="accent" [tabs]="['One', 'Two', 'Three']" />
+<ely-tab variant="primary" [tabs]="['One', 'Two', 'Three']" />
+<ely-tab variant="danger" [tabs]="['One', 'Two', 'Three']" />`,
+
+  tabLayout: `<!-- stretch shares the width equally; hasBorder drops the rail. -->
+<ely-tab [stretch]="true" [tabs]="['One', 'Two', 'Three']" />
+<ely-tab [hasBorder]="false" [tabs]="['One', 'Two', 'Three']" />`,
+
   // ── File input ────────────────────────────────────────────────────────
   fileInputBasic: `<!-- Click the zone or drop a file onto it. -->
 <ely-file-input

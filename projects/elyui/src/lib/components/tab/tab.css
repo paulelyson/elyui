@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+}
+
+/*
+ * The rail runs the full width; each tab draws its own indicator on top of it.
+ * `overflow-x: auto` keeps a long strip usable instead of wrapping it.
+ */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border-gray-idle);
+}
+
+.tabs.stretch .tab {
+  flex: 1;
+  justify-content: center;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-md);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  /* Inherit the host app's typeface — the library ships no font of its own. */
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--color-text-gray-light);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+
+  /*
+   * The indicator sits ON the rail rather than above it — the negative margin
+   * pulls the tab's own 2px border down over the container's 1px one.
+   */
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--tab-accent);
+  outline-offset: -2px;
+}
+
+.tab.is-selected {
+  color: var(--tab-accent);
+  border-bottom-color: var(--tab-accent);
+}
+
+.tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================================
+  Sizes
+  ================================ */
+.tabs.xs .tab {
+  padding: var(--padding-xs);
+  font-size: var(--font-size-xs);
+}
+
+.tabs.sm .tab {
+  padding: var(--padding-sm);
+  font-size: var(--font-size-sm);
+}
+
+.tabs.md .tab {
+  padding: var(--padding-md);
+  font-size: var(--font-size-md);
+}
+
+.tabs.lg .tab {
+  padding: var(--padding-lg);
+  font-size: var(--font-size-lg);
+}
+
+/* ================================
+  Variants — expose --tab-accent for the selected/focus rules to consume
+  ================================ */
+.tabs.neutral {
+  --tab-accent: var(--color-text);
+}
+
+.tabs.primary {
+  --tab-accent: var(--color-text-primary-default);
+}
+
+.tabs.accent {
+  --tab-accent: var(--color-text-accent-default);
+}
+
+.tabs.success {
+  --tab-accent: var(--color-text-success-default);
+}
+
+.tabs.warning {
+  --tab-accent: var(--color-text-warning-default);
+}
+
+.tabs.danger {
+  --tab-accent: var(--color-text-danger-default);
+}
+
+/* ================================
+  Border override.
+  Placed after the size rules so it wins the same-specificity cascade tie.
+  ================================ */
+.tabs.borderless {
+  border-bottom-color: transparent;
+}
