@@ -35,7 +35,7 @@ elyui/
 
 ## Status
 
-Pre-1.0, live on npm. Components are migrated one at a time: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl, TextInput, Textarea, Dropdown, Autocomplete, Datepicker, DateRangePicker, DataRow, VerticalStepper, TitleSection. Remaining: `tab`, `file-input`, `avatar`, `empty-placeholder`, `side-navigation`.
+Pre-1.0, live on npm. Components are migrated one at a time: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl, TextInput, Textarea, Dropdown, Autocomplete, Datepicker, DateRangePicker, DataRow, FileInput, Tab, VerticalStepper, TitleSection. Remaining: `avatar`, `empty-placeholder`, `side-navigation`.
 
 Every form control is hand-rolled — no `mat-form-field` anywhere. Angular Material now appears in only four places: `MatTooltip` (Icon, Toggle, Button), `MatIcon` (Icon), `MatBadge` (Toggle), and `MatSnackBar` (Snackbar).
 
