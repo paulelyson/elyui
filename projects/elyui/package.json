@@ -1,6 +1,6 @@
 {
   "name": "@paulelyson/elyui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Developer-friendly Angular UI components. Minimalist, themeable with plain CSS variables.",
   "license": "MIT",
   "sideEffects": false,

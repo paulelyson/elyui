@@ -9,19 +9,19 @@ export const SNIPPETS = {
   // ── Avatar ────────────────────────────────────────────────────────────
   avatarFallback: `<!-- Falls back image → initials → icon, so it always
      renders something. Initials are derived from label. -->
-<ely-avatar image="https://i.pravatar.cc/80?img=12" label="Paul Elyson" />
-<ely-avatar label="Paul Elyson" />
+<ely-avatar image="https://material.angular.dev/assets/img/examples/shiba2.jpg" label="Kace Cee" />
+<ely-avatar label="Kace Cee" />
 <ely-avatar />`,
 
   avatarLabel: `<!-- Circle only by default; showLabel adds the name beside it.
      The label auto-hides below 480px. -->
-<ely-avatar label="Paul Elyson" />
-<ely-avatar label="Paul Elyson" [showLabel]="true" />`,
+<ely-avatar label="Kace Cee" />
+<ely-avatar label="Kace Cee" [showLabel]="true" />`,
 
-  avatarSizes: `<ely-avatar size="xs" label="Paul Elyson" />
-<ely-avatar size="sm" label="Paul Elyson" />
-<ely-avatar size="md" label="Paul Elyson" />
-<ely-avatar size="lg" label="Paul Elyson" />`,
+  avatarSizes: `<ely-avatar size="xs" label="Kace Cee" />
+<ely-avatar size="sm" label="Kace Cee" />
+<ely-avatar size="md" label="Kace Cee" />
+<ely-avatar size="lg" label="Kace Cee" />`,
 
   avatarVariants: `<ely-avatar variant="neutral" label="Ana Cruz" />
 <ely-avatar variant="primary" label="Ben Diaz" />
@@ -33,7 +33,7 @@ export const SNIPPETS = {
   avatarClickable: `<!-- Only interactive when you ask for it: clickable adds the
      pointer, a button role, Enter/Space, and a focus ring.
      (avatarClicked) emits the label. -->
-<ely-avatar label="Paul Elyson" [showLabel]="true" [clickable]="true"
+<ely-avatar label="Kace Cee" [showLabel]="true" [clickable]="true"
             (avatarClicked)="openMenu($event)" />`,
 
   avatarOverrides: `<!-- Explicit initials, or a different fallback icon. -->
