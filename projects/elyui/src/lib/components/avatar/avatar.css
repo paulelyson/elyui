@@ -1,0 +1,150 @@
+/*
+ * `inline-flex` rather than `block` — an avatar sits inline with surrounding
+ * content, unlike the form fields which fill their container.
+ */
+:host {
+  display: inline-flex;
+  box-sizing: border-box;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  border-radius: var(--border-radius-sm);
+}
+
+.avatar.clickable {
+  cursor: pointer;
+}
+
+.avatar.clickable:hover .avatar__circle {
+  filter: brightness(0.95);
+}
+
+.avatar.clickable:focus-visible {
+  outline: 2px solid var(--avatar-fg);
+  outline-offset: 2px;
+}
+
+/*
+ * Fixed diameter with `flex-shrink: 0` so the circle never deforms into an
+ * ellipse when it sits in a tight flex row.
+ */
+.avatar__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  background: var(--avatar-bg);
+  border: 1px solid var(--avatar-border);
+  color: var(--avatar-fg);
+}
+
+/*
+ * Both dimensions plus object-fit, otherwise a non-square source image is
+ * letterboxed inside the circle instead of filling it. The source set only
+ * `height: 100%`.
+ */
+.avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar__initials {
+  font-size: var(--avatar-font);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar__label {
+  font-size: var(--avatar-label-font);
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* ================================
+  Sizes.
+  Circle diameters are structural rather than theme tokens — the same reasoning
+  as badge's min-width — so they stay local instead of expanding elyui.css.
+  ================================ */
+.avatar.xs {
+  --avatar-size: 24px;
+  --avatar-font: var(--font-size-xs);
+  --avatar-label-font: var(--font-size-xs);
+  gap: var(--gap-md);
+}
+
+.avatar.sm {
+  --avatar-size: 32px;
+  --avatar-font: var(--font-size-sm);
+  --avatar-label-font: var(--font-size-sm);
+}
+
+.avatar.md {
+  --avatar-size: 40px;
+  --avatar-font: var(--font-size-md);
+  --avatar-label-font: var(--font-size-md);
+}
+
+.avatar.lg {
+  --avatar-size: 56px;
+  --avatar-font: var(--font-size-lg);
+  --avatar-label-font: var(--font-size-lg);
+}
+
+/* ================================
+  Variants — colour the initials/icon circle
+  ================================ */
+.avatar.neutral {
+  --avatar-bg: var(--color-bg-gray-idle);
+  --avatar-border: var(--color-border-gray-idle);
+  --avatar-fg: var(--color-text);
+}
+
+.avatar.primary {
+  --avatar-bg: var(--color-bg-primary-idle);
+  --avatar-border: var(--color-border-primary-idle);
+  --avatar-fg: var(--color-text-primary-default);
+}
+
+.avatar.accent {
+  --avatar-bg: var(--color-bg-accent-idle);
+  --avatar-border: var(--color-border-accent-idle);
+  --avatar-fg: var(--color-text-accent-default);
+}
+
+.avatar.success {
+  --avatar-bg: var(--color-bg-success-idle);
+  --avatar-border: var(--color-border-success-idle);
+  --avatar-fg: var(--color-text-success-default);
+}
+
+.avatar.warning {
+  --avatar-bg: var(--color-bg-warning-idle);
+  --avatar-border: var(--color-border-warning-idle);
+  --avatar-fg: var(--color-text-warning-default);
+}
+
+.avatar.danger {
+  --avatar-bg: var(--color-bg-danger-idle);
+  --avatar-border: var(--color-border-danger-idle);
+  --avatar-fg: var(--color-text-danger-default);
+}
+
+/*
+ * The label collapses on narrow screens, leaving just the circle. Carried over
+ * from the source, where it kept the header usable on mobile.
+ */
+@media (max-width: 480px) {
+  .avatar__label {
+    display: none;
+  }
+}

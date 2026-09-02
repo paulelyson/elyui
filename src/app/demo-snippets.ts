@@ -6,6 +6,40 @@
  * When you change an example, change its snippet in the same edit.
  */
 export const SNIPPETS = {
+  // ── Avatar ────────────────────────────────────────────────────────────
+  avatarFallback: `<!-- Falls back image → initials → icon, so it always
+     renders something. Initials are derived from label. -->
+<ely-avatar image="https://i.pravatar.cc/80?img=12" label="Paul Elyson" />
+<ely-avatar label="Paul Elyson" />
+<ely-avatar />`,
+
+  avatarLabel: `<!-- Circle only by default; showLabel adds the name beside it.
+     The label auto-hides below 480px. -->
+<ely-avatar label="Paul Elyson" />
+<ely-avatar label="Paul Elyson" [showLabel]="true" />`,
+
+  avatarSizes: `<ely-avatar size="xs" label="Paul Elyson" />
+<ely-avatar size="sm" label="Paul Elyson" />
+<ely-avatar size="md" label="Paul Elyson" />
+<ely-avatar size="lg" label="Paul Elyson" />`,
+
+  avatarVariants: `<ely-avatar variant="neutral" label="Ana Cruz" />
+<ely-avatar variant="primary" label="Ben Diaz" />
+<ely-avatar variant="accent" label="Cara Lim" />
+<ely-avatar variant="success" label="Dan Reyes" />
+<ely-avatar variant="warning" label="Eve Santos" />
+<ely-avatar variant="danger" label="Fay Tan" />`,
+
+  avatarClickable: `<!-- Only interactive when you ask for it: clickable adds the
+     pointer, a button role, Enter/Space, and a focus ring.
+     (avatarClicked) emits the label. -->
+<ely-avatar label="Paul Elyson" [showLabel]="true" [clickable]="true"
+            (avatarClicked)="openMenu($event)" />`,
+
+  avatarOverrides: `<!-- Explicit initials, or a different fallback icon. -->
+<ely-avatar initials="AB" variant="accent" />
+<ely-avatar icon="corporate_fare" variant="primary" />`,
+
   // ── Tab ───────────────────────────────────────────────────────────────
   tabBasic: `<!-- A label-only strip: it reports which tab is active and you
      render the content. Two-way binding works via [(selected)]. -->

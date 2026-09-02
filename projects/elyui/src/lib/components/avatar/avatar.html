@@ -1,0 +1,28 @@
+<div
+  class="avatar"
+  [ngClass]="[size, variant]"
+  [class.clickable]="clickable"
+  [attr.role]="clickable ? 'button' : null"
+  [attr.tabindex]="clickable ? 0 : null"
+  (click)="onAvatarClicked()"
+  (keydown.enter)="onAvatarClicked()"
+  (keydown.space)="onAvatarClicked()"
+>
+  <div class="avatar__circle">
+    @switch (mode) {
+      @case ('image') {
+        <img class="avatar__image" [src]="image" [alt]="label" />
+      }
+      @case ('initials') {
+        <span class="avatar__initials">{{ resolvedInitials }}</span>
+      }
+      @default {
+        <ely-icon [name]="icon" [size]="size" [variant]="variant" [clickable]="false" />
+      }
+    }
+  </div>
+
+  @if (showLabel && label) {
+    <span class="avatar__label">{{ label }}</span>
+  }
+</div>
