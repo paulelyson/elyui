@@ -769,6 +769,48 @@ onItem(item: MenuItem): void {
   console.log(item.value); // 'edit' | 'duplicate' | 'delete'
 }`,
 
+  // ── Navbar ────────────────────────────────────────────────────────────
+  navbarBasic: `<!-- Anything you project lands in the end slot. -->
+<ely-navbar brand="elyui" brandLink="/" [links]="navLinks">
+  <ely-button appearance="ghost">Log in</ely-button>
+  <ely-button appearance="filled" variant="accent">Register</ely-button>
+</ely-navbar>
+
+// In your component:
+navLinks: NavLink[] = [
+  { label: 'Inventory', route: '/inventory' },
+  { label: 'Borrow', route: '/borrow' },
+  { label: 'History', route: '/history' },
+];`,
+
+  navbarAccount: `<ely-navbar brand="elyui" brandLink="/" [links]="navLinks">
+  <ely-menu [items]="accountActions">
+    <ely-avatar label="Kace Cee" variant="primary" [showLabel]="true" />
+    <strong elyMenuHeader>Kace Cee</strong>
+  </ely-menu>
+</ely-navbar>`,
+
+  navbarCollapsed: `<!-- Forced here with a huge collapseAt; normally this happens below
+     768px. The end slot stays visible at every width. -->
+<ely-navbar brand="elyui" brandLink="/" [links]="navLinks" [collapseAt]="100000">
+  <ely-avatar label="Kace Cee" variant="primary" />
+</ely-navbar>`,
+
+  navbarSizes: `<!-- size scales the text; variant colours the brand and active link.
+     Height, padding and link spacing are per-app tokens instead:
+     ely-navbar { --navbar-height: 75px; --navbar-padding-inline: 3.5rem; } -->
+<ely-navbar brand="small" size="sm" [links]="navLinks" />
+<ely-navbar brand="large, accent" size="lg" variant="accent" [links]="navLinks" />`,
+
+  navbarChrome: `<ely-navbar brand="seamless" [links]="navLinks" [hasBorder]="false" />
+<ely-navbar brand="no focus glow" [links]="navLinks" [hasFocusGlow]="false" />`,
+
+  navbarEvents: `// Navbar has no @Output(). Links navigate through the router, and the
+// collapsed menu calls router.navigateByUrl() — so it needs provideRouter().
+import { Navbar, NavLink } from '@paulelyson/elyui';
+
+@Component({ imports: [Navbar], ... })`,
+
   snackbarEvents: `// Snackbar has no @Output() — it is opened imperatively and
 // dismisses itself after \`duration\` ms (default 10000), or when the
 // user clicks its close icon. There is no event to subscribe to.

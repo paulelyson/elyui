@@ -189,6 +189,56 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Navbar</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A top bar with a brand link, router links and an end slot. The current page's link gets
+    <code>aria-current="page"</code> and a solid underline. Below <code>collapseAt</code> (768px by
+    default) the links fold into an <code>ely-menu</code> hamburger, so mobile gets the same
+    keyboard and screen-reader support. Needs <code>&#64;angular/router</code>; the links below
+    really navigate.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.navbarBasic" [stack]="true">
+    <ely-navbar brand="elyui" brandLink="/" [links]="navLinks">
+      <ely-button appearance="ghost">Log in</ely-button>
+      <ely-button appearance="filled" variant="accent">Register</ely-button>
+    </ely-navbar>
+  </app-code-example>
+
+  <app-code-example label="With an account menu" [code]="snippets.navbarAccount" [stack]="true">
+    <ely-navbar brand="elyui" brandLink="/" [links]="navLinks">
+      <ely-menu [items]="accountActions">
+        <ely-avatar label="Kace Cee" variant="primary" [showLabel]="true" />
+        <strong elyMenuHeader>Kace Cee</strong>
+      </ely-menu>
+    </ely-navbar>
+  </app-code-example>
+
+  <app-code-example label="Collapsed" [code]="snippets.navbarCollapsed" [stack]="true">
+    <ely-navbar brand="elyui" brandLink="/" [links]="navLinks" [collapseAt]="100000">
+      <ely-avatar label="Kace Cee" variant="primary" />
+    </ely-navbar>
+  </app-code-example>
+
+  <app-code-example label="Sizes and variants" [code]="snippets.navbarSizes" [stack]="true">
+    <ely-navbar brand="small" size="sm" [links]="navLinks" />
+    <ely-navbar brand="large, accent" size="lg" variant="accent" [links]="navLinks" />
+  </app-code-example>
+
+  <app-code-example label="Border and focus glow" [code]="snippets.navbarChrome" [stack]="true">
+    <ely-navbar brand="seamless" [links]="navLinks" [hasBorder]="false" />
+    <ely-navbar brand="no focus glow" [links]="navLinks" [hasFocusGlow]="false" />
+  </app-code-example>
+
+  <app-code-example label="Events — none" [code]="snippets.navbarEvents">
+    <span class="event-log">Navbar exposes no &#64;Output() — its links navigate through the router.</span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Segmented Control</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

@@ -223,7 +223,7 @@ The full token list is short and readable — skim [`styles/elyui.css`](./styles
 `Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` ·
 `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` ·
 `DateRangePicker` · `DataRow` · `FileInput` · `Tab` · `Avatar` · `VerticalStepper` · `TitleSection` ·
-`Tooltip` · `Menu`
+`Tooltip` · `Menu` · `Navbar`
 
 `Tooltip` is a directive rather than a component, so it goes on any element — elyui's own or plain
 HTML:
@@ -256,6 +256,24 @@ A `MenuItem` is `{ value, label, icon?, variant?, disabled?, dividerBefore? }`, 
 above-start · above-end`, flipping when it will not fit), `size`, `disabled`, `hasBorder` and
 `hasFocusGlow`, and emits `(opened)` and `(closed)`. The trigger is already a `<button>`, so project
 non-interactive content into it — never another button.
+
+`Navbar` is a responsive top bar: a brand link, router links, and an end slot for whatever you
+project. The current page's link is underlined and gets `aria-current="page"`; below `collapseAt`
+(768px by default) the links fold into an `ely-menu` hamburger while the end slot stays put:
+
+```html
+<ely-navbar brand="Inventory" brandLink="/" [links]="links">
+  <ely-button>Log in</ely-button>
+</ely-navbar>
+```
+
+A `NavLink` is `{ label, route, exact? }`. It also takes `brandImage` (a decorative logo before the
+brand text — `brand` stays the link's accessible name), `transparent`, `label` (the `<nav>`
+landmark's name, default `Main`), `size`, `variant`, `hasBorder` and `hasFocusGlow`. Height, inline
+padding and link spacing are per-app tokens rather than inputs —
+`ely-navbar { --navbar-height: 75px; }` — and `--color-bg-navbar` sets its background.
+**Navbar requires `@angular/router`** (a peer dependency from 0.9.0) and a `provideRouter()` in your
+app config.
 
 Most accept `size` (`xs · sm · md · lg`), `variant` (`neutral · primary · accent · success ·
 warning · danger`), and `hasBorder` for a seamless borderless look. Nothing is forced on you — don't

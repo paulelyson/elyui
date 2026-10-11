@@ -28,6 +28,8 @@ import {
   Tooltip,
   Menu,
   MenuItem,
+  Navbar,
+  NavLink,
   ISnackBarConfig,
   SnackbarService,
   SegmentedControlOption,
@@ -60,6 +62,7 @@ import { SNIPPETS } from './demo-snippets';
     TitleSection,
     Tooltip,
     Menu,
+    Navbar,
     CodeExample,
   ],
   templateUrl: './app.html',
@@ -117,6 +120,13 @@ export class App {
   protected readonly shortMenu: MenuItem[] = [
     { value: 'one', label: 'Option one' },
     { value: 'two', label: 'Option two' },
+  ];
+
+  // Navbar demos.
+  protected readonly navLinks: NavLink[] = [
+    { label: 'Inventory', route: '/inventory' },
+    { label: 'Borrow', route: '/borrow' },
+    { label: 'History', route: '/history' },
   ];
 
   // File input demos.

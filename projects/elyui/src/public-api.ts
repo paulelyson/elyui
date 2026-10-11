@@ -24,6 +24,7 @@ export * from './lib/components/title-section/title-section';
 export * from './lib/components/tooltip/tooltip';
 export * from './lib/components/tooltip/tooltip-panel';
 export * from './lib/components/menu/menu';
+export * from './lib/components/navbar/navbar';
 
 // Services
 export * from './lib/services/snackbar.service';
@@ -41,3 +42,4 @@ export * from './lib/models/ui/file-input.model';
 export * from './lib/models/ui/tab.model';
 export * from './lib/models/ui/tooltip.model';
 export * from './lib/models/ui/menu.model';
+export * from './lib/models/ui/navbar.model';

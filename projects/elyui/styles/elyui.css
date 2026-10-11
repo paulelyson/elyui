@@ -68,6 +68,12 @@
   --color-toggle-track-off: #ccc;
   --color-toggle-thumb: #fff;
 
+  /* Navbar — layout set per app rather than per size; override on the ely-navbar host */
+  --color-bg-navbar: var(--color-bg-surface);
+  --navbar-height: 64px;
+  --navbar-padding-inline: 24px;
+  --navbar-gap: 32px;
+
   /* Elevation — for surfaces that float above the page, e.g. the tooltip */
   --shadow-overlay: 0 2px 8px rgba(26, 27, 31, 0.12);
 }

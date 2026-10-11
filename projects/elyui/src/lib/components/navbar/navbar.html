@@ -1,0 +1,55 @@
+<nav
+  class="navbar"
+  [attr.aria-label]="label"
+  [ngClass]="[size, variant]"
+  [class.transparent]="transparent"
+  [class.borderless]="!hasBorder"
+  [class.glow]="hasFocusGlow"
+>
+  @if (collapsed() && links.length) {
+    <ely-menu
+      icon="menu"
+      triggerLabel="Open navigation"
+      position="below-start"
+      [size]="size"
+      [items]="menuItems"
+      [hasFocusGlow]="hasFocusGlow"
+      (itemSelected)="navigate($event)"
+    />
+  }
+
+  @if (brand || brandImage) {
+    <a class="navbar__brand" [routerLink]="brandLink">
+      @if (brandImage) {
+        <img class="navbar__logo" [src]="brandImage" alt="" />
+      }
+      @if (brand) {
+        <span>{{ brand }}</span>
+      }
+    </a>
+  }
+
+  <span class="navbar__spacer"></span>
+
+  @if (!collapsed() && links.length) {
+    <ul class="navbar__links">
+      @for (link of links; track link.route) {
+        <li>
+          <a
+            class="navbar__link"
+            [routerLink]="link.route"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: link.exact ?? false }"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="navbar__end">
+    <ng-content></ng-content>
+  </div>
+</nav>

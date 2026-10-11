@@ -37,7 +37,7 @@ elyui/
 
 Pre-1.0, live on npm. Components are migrated one at a time: Icon, Badge, Button, Toggle, Snackbar, SegmentedControl, TextInput, Textarea, Dropdown, Autocomplete, Datepicker, DateRangePicker, DataRow, FileInput, Tab, Avatar, VerticalStepper, TitleSection. Remaining: `empty-placeholder`, `side-navigation`.
 
-`Tooltip` is the first component written for elyui rather than migrated — a directive built directly on the CDK overlay, with no Material tooltip underneath it. It exists so `Icon`, `Button` and `Toggle` can drop `MatTooltip`; that swap has not been made yet. `Menu` is the second, built on the CDK menu for the account and navigation menus in the apps that consume elyui; it adds a `--color-bg-surface` token to the theme.
+`Tooltip` is the first component written for elyui rather than migrated — a directive built directly on the CDK overlay, with no Material tooltip underneath it. It exists so `Icon`, `Button` and `Toggle` can drop `MatTooltip`; that swap has not been made yet. `Menu` is the second, built on the CDK menu for the account and navigation menus in the apps that consume elyui; it adds a `--color-bg-surface` token to the theme. `Navbar` is the third, a responsive top bar whose collapsed links reuse `Menu`; it makes `@angular/router` a peer dependency. Together they fill the slot `side-navigation` was listed for — whether that entry is dropped or still migrated is undecided.
 
 Every form control is hand-rolled — no `mat-form-field` anywhere. Angular Material still appears in four places: `MatTooltip` (Icon, Toggle, Button), `MatIcon` (Icon), `MatBadge` (Toggle), and `MatSnackBar` (Snackbar).
 

@@ -1,0 +1,190 @@
+:host {
+  display: block;
+}
+
+/*
+ * Height, inline padding and the gap between links are set per app rather than
+ * per size, so they come from --navbar-* tokens in elyui.css. Override them on
+ * the host, e.g. `ely-navbar { --navbar-height: 75px; }`.
+ */
+.navbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  height: var(--navbar-height);
+  padding: 0 var(--navbar-padding-inline);
+
+  border-bottom: 1px solid var(--color-border-gray-idle);
+  background: var(--color-bg-navbar);
+  color: var(--color-text);
+}
+
+.navbar.borderless,
+.navbar.transparent {
+  border-bottom: none;
+}
+
+.navbar.transparent {
+  background: transparent;
+}
+
+/* Variants — expose --navbar-accent for the brand and active-link rules to consume */
+.navbar.neutral {
+  --navbar-accent: var(--color-text);
+}
+
+.navbar.primary {
+  --navbar-accent: var(--color-text-primary-default);
+}
+
+.navbar.accent {
+  --navbar-accent: var(--color-text-accent-default);
+}
+
+.navbar.success {
+  --navbar-accent: var(--color-text-success-default);
+}
+
+.navbar.warning {
+  --navbar-accent: var(--color-text-warning-default);
+}
+
+.navbar.danger {
+  --navbar-accent: var(--color-text-danger-default);
+}
+
+/* Size: the brand reads a step larger than the links at every size. */
+.navbar.xs {
+  font-size: var(--font-size-xs);
+  --navbar-brand-size: var(--font-size-sm);
+}
+
+.navbar.sm {
+  font-size: var(--font-size-sm);
+  --navbar-brand-size: var(--font-size-md);
+}
+
+.navbar.md {
+  font-size: var(--font-size-md);
+  --navbar-brand-size: var(--font-size-lg);
+}
+
+.navbar.lg {
+  font-size: var(--font-size-lg);
+  --navbar-brand-size: calc(var(--font-size-lg) * 1.25);
+}
+
+/* ── Brand ─────────────────────────────────────────────────────────────── */
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-md);
+  min-width: 0;
+
+  font-size: var(--navbar-brand-size);
+  font-weight: 600;
+  color: var(--navbar-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar__brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scales with the bar rather than the size input, so a taller bar gets a larger logo. */
+.navbar__logo {
+  height: calc(var(--navbar-height) * 0.55);
+  width: auto;
+}
+
+.navbar__spacer {
+  flex: 1;
+}
+
+/* ── Links ─────────────────────────────────────────────────────────────── */
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--navbar-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-block;
+  font-weight: 550;
+  line-height: 1.5;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The underline: faint on hover, solid in the accent colour on the current page. */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.navbar__link:hover::after {
+  opacity: 0.5;
+}
+
+.navbar__link.is-active {
+  color: var(--navbar-accent);
+}
+
+.navbar__link.is-active::after {
+  opacity: 1;
+}
+
+.navbar__brand:focus-visible,
+.navbar__link:focus-visible {
+  outline: none;
+}
+
+.navbar.glow .navbar__brand:focus-visible,
+.navbar.glow .navbar__link:focus-visible {
+  outline: 2px solid var(--navbar-accent);
+  outline-offset: 4px;
+  border-radius: var(--border-radius-xs);
+}
+
+/* ── End slot ──────────────────────────────────────────────────────────── */
+
+.navbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+}
+
+.navbar__end:empty {
+  display: none;
+}
+
+/*
+ * The bar's own gap is small so a collapsed hamburger sits close to the brand;
+ * the end slot gets the full link spacing only when it follows the links.
+ */
+.navbar__links + .navbar__end {
+  margin-left: calc(var(--navbar-gap) - var(--gap-lg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__link::after {
+    transition: none;
+  }
+}
