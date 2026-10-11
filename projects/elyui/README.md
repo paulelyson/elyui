@@ -257,6 +257,11 @@ above-start · above-end`, flipping when it will not fit), `size`, `disabled`, `
 `hasFocusGlow`, and emits `(opened)` and `(closed)`. The trigger is already a `<button>`, so project
 non-interactive content into it — never another button.
 
+The panel's colours are `--color-bg-menu`, `--color-bg-menu-hover` and `--color-border-menu` (the
+last also draws the header rule and dividers). The panel renders in an overlay on `document.body`,
+outside the `ely-menu` element, so set them on `:root` in a global stylesheet — on the host they
+never reach it.
+
 `Navbar` is a responsive top bar: a brand link, router links, and an end slot for whatever you
 project. The current page's link is underlined and gets `aria-current="page"`; below `collapseAt`
 (768px by default) the links fold into an `ely-menu` hamburger while the end slot stays put:
