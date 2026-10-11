@@ -222,7 +222,21 @@ The full token list is short and readable — skim [`styles/elyui.css`](./styles
 
 `Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` ·
 `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` ·
-`DateRangePicker` · `DataRow` · `FileInput` · `Tab` · `Avatar` · `VerticalStepper` · `TitleSection`
+`DateRangePicker` · `DataRow` · `FileInput` · `Tab` · `Avatar` · `VerticalStepper` · `TitleSection` ·
+`Tooltip`
+
+`Tooltip` is a directive rather than a component, so it goes on any element — elyui's own or plain
+HTML:
+
+```html
+<button elyTooltip="Save this draft">Save</button>
+<ely-icon name="info" elyTooltip="Optional field" tooltipPosition="right" tooltipVariant="accent" />
+```
+
+It takes `tooltipPosition` (`above · below · left · right`, flipping automatically when the
+preferred side will not fit), `tooltipSize`, `tooltipVariant`, `tooltipShowDelay`,
+`tooltipHideDelay`, `tooltipHasArrow`, `tooltipHasBorder`, and `tooltipDisabled`. An empty string
+shows nothing, so binding a value that may be blank is safe.
 
 Most accept `size` (`xs · sm · md · lg`), `variant` (`neutral · primary · accent · success ·
 warning · danger`), and `hasBorder` for a seamless borderless look. Nothing is forced on you — don't

@@ -63,6 +63,70 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Tooltip</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    A directive, not a component, so it goes on any element — including the other elyui components.
+    Positioning, viewport flipping and scroll tracking come from the CDK overlay, which Material's
+    own tooltip is built on and which is already a peer dependency; the surface itself is elyui's,
+    tokenized like <code>Badge</code>. The arrow follows the side that actually rendered, so a
+    tooltip that flips near the viewport edge still points at its trigger.
+  </p>
+
+  <app-code-example label="Sizes" [code]="snippets.tooltipSizes">
+    <ely-button appearance="tonal" elyTooltip="extra small" tooltipSize="xs">xs</ely-button>
+    <ely-button appearance="tonal" elyTooltip="small" tooltipSize="sm">sm</ely-button>
+    <ely-button appearance="tonal" elyTooltip="medium" tooltipSize="md">md</ely-button>
+    <ely-button appearance="tonal" elyTooltip="large" tooltipSize="lg">lg</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Variants" [code]="snippets.tooltipVariants">
+    <ely-button appearance="tonal" variant="neutral" elyTooltip="neutral">neutral</ely-button>
+    <ely-button appearance="tonal" variant="primary" elyTooltip="primary" tooltipVariant="primary">primary</ely-button>
+    <ely-button appearance="tonal" variant="accent" elyTooltip="accent" tooltipVariant="accent">accent</ely-button>
+    <ely-button appearance="tonal" variant="success" elyTooltip="success" tooltipVariant="success">success</ely-button>
+    <ely-button appearance="tonal" variant="warning" elyTooltip="warning" tooltipVariant="warning">warning</ely-button>
+    <ely-button appearance="tonal" variant="danger" elyTooltip="danger" tooltipVariant="danger">danger</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Positions" [code]="snippets.tooltipPositions">
+    <ely-button appearance="outlined" elyTooltip="above" tooltipPosition="above">above</ely-button>
+    <ely-button appearance="outlined" elyTooltip="below" tooltipPosition="below">below</ely-button>
+    <ely-button appearance="outlined" elyTooltip="left" tooltipPosition="left">left</ely-button>
+    <ely-button appearance="outlined" elyTooltip="right" tooltipPosition="right">right</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Arrow and border" [code]="snippets.tooltipChrome">
+    <ely-button appearance="tonal" elyTooltip="with an arrow">arrow</ely-button>
+    <ely-button appearance="tonal" elyTooltip="no arrow" [tooltipHasArrow]="false">no arrow</ely-button>
+    <ely-button appearance="tonal" elyTooltip="seamless" [tooltipHasBorder]="false">seamless</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Delays" [code]="snippets.tooltipDelays">
+    <ely-button appearance="tonal" elyTooltip="opens instantly" [tooltipShowDelay]="0">no delay</ely-button>
+    <ely-button appearance="tonal" elyTooltip="waits 200ms — the default">default</ely-button>
+    <ely-button appearance="tonal" elyTooltip="waits 800ms" [tooltipShowDelay]="800">slow</ely-button>
+  </app-code-example>
+
+  <app-code-example label="On any element" [code]="snippets.tooltipAnyElement">
+    <ely-icon name="info" elyTooltip="it works on ely-icon" />
+    <ely-badge variant="primary" elyTooltip="…and on ely-badge">hover me</ely-badge>
+    <span elyTooltip="…and on plain HTML" tooltipVariant="accent">a plain span</span>
+  </app-code-example>
+
+  <app-code-example label="Disabled and empty" [code]="snippets.tooltipDisabled">
+    <ely-button appearance="tonal" elyTooltip="never shown" [tooltipDisabled]="true">disabled</ely-button>
+    <ely-button appearance="tonal" [elyTooltip]="''">empty — no tooltip</ely-button>
+  </app-code-example>
+
+  <app-code-example label="Events — none" [code]="snippets.tooltipEvents">
+    <span class="event-log">Tooltip exposes no &#64;Output() — it is driven entirely by hover and focus.</span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Segmented Control</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

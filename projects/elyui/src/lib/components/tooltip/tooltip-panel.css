@@ -1,0 +1,156 @@
+.tooltip {
+  position: relative;
+  max-width: 240px;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  font-weight: 500;
+
+  box-shadow: var(--shadow-overlay);
+  animation: tooltip-in 120ms ease-out;
+}
+
+/* Variant: Neutral */
+.tooltip.neutral {
+  border: 1px solid var(--color-border-gray-idle);
+  background: var(--color-bg-gray-idle);
+  color: var(--color-text);
+}
+
+/* Variant: Primary */
+.tooltip.primary {
+  border: 1px solid var(--color-border-primary-idle);
+  background: var(--color-bg-primary-idle);
+  color: var(--color-text-primary-default);
+}
+
+/* Variant: Accent */
+.tooltip.accent {
+  border: 1px solid var(--color-border-accent-idle);
+  background: var(--color-bg-accent-idle);
+  color: var(--color-text-accent-default);
+}
+
+/* Variant: Success */
+.tooltip.success {
+  border: 1px solid var(--color-border-success-idle);
+  background: var(--color-bg-success-idle);
+  color: var(--color-text-success-default);
+}
+
+/* Variant: Warning */
+.tooltip.warning {
+  border: 1px solid var(--color-border-warning-idle);
+  background: var(--color-bg-warning-idle);
+  color: var(--color-text-warning-default);
+}
+
+/* Variant: Danger */
+.tooltip.danger {
+  border: 1px solid var(--color-border-danger-idle);
+  background: var(--color-bg-danger-idle);
+  color: var(--color-text-danger-default);
+}
+
+/* Size: xs */
+.tooltip.xs {
+  padding: var(--padding-xs);
+  border-radius: var(--border-radius-xs);
+  line-height: calc(var(--font-size-xs) * 1.4);
+  font-size: var(--font-size-xs);
+}
+
+/* Size: sm */
+.tooltip.sm {
+  padding: var(--padding-sm);
+  border-radius: var(--border-radius-sm);
+  line-height: calc(var(--font-size-sm) * 1.4);
+  font-size: var(--font-size-sm);
+}
+
+/* Size: md */
+.tooltip.md {
+  padding: var(--padding-md);
+  border-radius: var(--border-radius-md);
+  line-height: calc(var(--font-size-md) * 1.4);
+  font-size: var(--font-size-md);
+}
+
+/* Size: lg */
+.tooltip.lg {
+  padding: var(--padding-lg);
+  border-radius: var(--border-radius-lg);
+  line-height: calc(var(--font-size-lg) * 1.4);
+  font-size: var(--font-size-lg);
+}
+
+.tooltip.borderless {
+  border: none;
+}
+
+/*
+ * The arrow is a rotated square that borrows the surface's own background and
+ * border, so it needs no variant rules of its own — `inherit` picks up whatever
+ * the six blocks above resolved to. Its 8px size is a structural constant, not a
+ * design token: an arrow that scaled with `size` would read as a different
+ * shape at each step rather than the same tooltip, larger.
+ */
+.tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border: inherit;
+  transform: rotate(45deg);
+}
+
+/* Each side keeps only the two borders that form the outward-facing point. */
+.tooltip.above .tooltip__arrow {
+  bottom: -5px;
+  left: 50%;
+  margin-left: -4px;
+  border-top: none;
+  border-left: none;
+}
+
+.tooltip.below .tooltip__arrow {
+  top: -5px;
+  left: 50%;
+  margin-left: -4px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.tooltip.left .tooltip__arrow {
+  right: -5px;
+  top: 50%;
+  margin-top: -4px;
+  border-bottom: none;
+  border-left: none;
+}
+
+.tooltip.right .tooltip__arrow {
+  left: -5px;
+  top: 50%;
+  margin-top: -4px;
+  border-top: none;
+  border-right: none;
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    animation: none;
+  }
+}

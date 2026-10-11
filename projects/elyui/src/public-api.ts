@@ -21,6 +21,8 @@ export * from './lib/components/input/input';
 export * from './lib/components/textarea/textarea';
 export * from './lib/components/vertical-stepper/vertical-stepper';
 export * from './lib/components/title-section/title-section';
+export * from './lib/components/tooltip/tooltip';
+export * from './lib/components/tooltip/tooltip-panel';
 
 // Services
 export * from './lib/services/snackbar.service';
@@ -36,3 +38,4 @@ export * from './lib/models/ui/autocomplete.model';
 export * from './lib/models/ui/data-row.model';
 export * from './lib/models/ui/file-input.model';
 export * from './lib/models/ui/tab.model';
+export * from './lib/models/ui/tooltip.model';

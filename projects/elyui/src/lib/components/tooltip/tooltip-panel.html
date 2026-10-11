@@ -1,0 +1,12 @@
+<div
+  class="tooltip"
+  role="tooltip"
+  [id]="panelId"
+  [ngClass]="[size, variant, position]"
+  [class.borderless]="!hasBorder"
+>
+  {{ text }}
+  @if (hasArrow) {
+    <span class="tooltip__arrow" aria-hidden="true"></span>
+  }
+</div>

@@ -658,6 +658,52 @@ onOrientation(value: string | string[]): void {
   console.log(value); // 'portrait' | 'landscape'
 }`,
 
+  // ── Tooltip ───────────────────────────────────────────────────────────
+  tooltipSizes: `<ely-button appearance="tonal" elyTooltip="extra small" tooltipSize="xs">xs</ely-button>
+<ely-button appearance="tonal" elyTooltip="small" tooltipSize="sm">sm</ely-button>
+<ely-button appearance="tonal" elyTooltip="medium" tooltipSize="md">md</ely-button>
+<ely-button appearance="tonal" elyTooltip="large" tooltipSize="lg">lg</ely-button>`,
+
+  tooltipVariants: `<!-- tooltipVariant is independent of the trigger's own variant,
+     so a neutral button can carry a danger tooltip. -->
+<ely-button appearance="tonal" variant="primary" elyTooltip="primary" tooltipVariant="primary">primary</ely-button>
+<ely-button appearance="tonal" variant="danger" elyTooltip="danger" tooltipVariant="danger">danger</ely-button>`,
+
+  tooltipPositions: `<!-- The preferred side. If it will not fit, the tooltip flips to the
+     opposite side, then to the perpendicular pair — and the arrow
+     follows, so it always points back at the trigger. -->
+<ely-button appearance="outlined" elyTooltip="above" tooltipPosition="above">above</ely-button>
+<ely-button appearance="outlined" elyTooltip="below" tooltipPosition="below">below</ely-button>
+<ely-button appearance="outlined" elyTooltip="left" tooltipPosition="left">left</ely-button>
+<ely-button appearance="outlined" elyTooltip="right" tooltipPosition="right">right</ely-button>`,
+
+  tooltipChrome: `<ely-button appearance="tonal" elyTooltip="with an arrow">arrow</ely-button>
+<ely-button appearance="tonal" elyTooltip="no arrow" [tooltipHasArrow]="false">no arrow</ely-button>
+<ely-button appearance="tonal" elyTooltip="seamless" [tooltipHasBorder]="false">seamless</ely-button>`,
+
+  tooltipDelays: `<!-- tooltipShowDelay defaults to 200ms, tooltipHideDelay to 0. -->
+<ely-button appearance="tonal" elyTooltip="opens instantly" [tooltipShowDelay]="0">no delay</ely-button>
+<ely-button appearance="tonal" elyTooltip="waits 800ms" [tooltipShowDelay]="800">slow</ely-button>`,
+
+  tooltipAnyElement: `<!-- It is a directive, so it attaches to anything —
+     elyui components and plain HTML alike. -->
+<ely-icon name="info" elyTooltip="it works on ely-icon" />
+<ely-badge variant="primary" elyTooltip="…and on ely-badge">hover me</ely-badge>
+<span elyTooltip="…and on plain HTML" tooltipVariant="accent">a plain span</span>`,
+
+  tooltipDisabled: `<!-- An empty string disables the tooltip, so binding a value that
+     might be blank is safe — no empty box ever appears. -->
+<ely-button appearance="tonal" elyTooltip="never shown" [tooltipDisabled]="true">disabled</ely-button>
+<ely-button appearance="tonal" [elyTooltip]="''">empty — no tooltip</ely-button>`,
+
+  tooltipEvents: `// Tooltip has no @Output(). It opens on hover or focus and closes on
+// mouseleave, blur or Escape — there is no state for a parent to observe.
+//
+// Import it like a component; it is a standalone directive:
+import { Tooltip } from '@paulelyson/elyui';
+
+@Component({ imports: [Tooltip], ... })`,
+
   snackbarEvents: `// Snackbar has no @Output() — it is opened imperatively and
 // dismisses itself after \`duration\` ms (default 10000), or when the
 // user clicks its close icon. There is no event to subscribe to.

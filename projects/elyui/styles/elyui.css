@@ -65,6 +65,9 @@
   /* Toggle */
   --color-toggle-track-off: #ccc;
   --color-toggle-thumb: #fff;
+
+  /* Elevation — for surfaces that float above the page, e.g. the tooltip */
+  --shadow-overlay: 0 2px 8px rgba(26, 27, 31, 0.12);
 }
 
 /*
@@ -73,6 +76,18 @@
  * encapsulation, so component-scoped CSS can never reach it. SnackbarService
  * applies this class via panelClass: ['snackbar-override'].
  */
+/*
+ * Tooltip pane. Also necessarily global — the CDK owns the `.cdk-overlay-pane`
+ * element and gives it `pointer-events: auto`, which is outside any component's
+ * view encapsulation. Left alone, a tooltip overlapping its own trigger would
+ * swallow the mouseleave and flicker. Tooltip applies this class via
+ * panelClass: 'ely-tooltip-overlay'. The panel's own styling stays encapsulated
+ * in TooltipPanel, because a ComponentPortal instantiates a real component.
+ */
+.ely-tooltip-overlay {
+  pointer-events: none;
+}
+
 .snackbar-override {
   .mat-mdc-snackbar-surface {
     --mat-sys-corner-extra-small: 12px;
