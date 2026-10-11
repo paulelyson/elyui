@@ -26,6 +26,8 @@ import {
   VerticalStepper,
   TitleSection,
   Tooltip,
+  Menu,
+  MenuItem,
   ISnackBarConfig,
   SnackbarService,
   SegmentedControlOption,
@@ -57,6 +59,7 @@ import { SNIPPETS } from './demo-snippets';
     VerticalStepper,
     TitleSection,
     Tooltip,
+    Menu,
     CodeExample,
   ],
   templateUrl: './app.html',
@@ -93,6 +96,27 @@ export class App {
     { value: 'details', label: 'Details', icon: 'info' },
     { value: 'history', label: 'History', icon: 'history' },
     { value: 'audit', label: 'Audit log', icon: 'lock', disabled: true },
+  ];
+
+  // Menu demos.
+  protected readonly rowActions: MenuItem[] = [
+    { value: 'edit', label: 'Edit', icon: 'edit' },
+    { value: 'duplicate', label: 'Duplicate', icon: 'content_copy' },
+    { value: 'delete', label: 'Delete', icon: 'delete', variant: 'danger', dividerBefore: true },
+  ];
+  protected readonly accountActions: MenuItem[] = [
+    { value: 'password', label: 'Change password', icon: 'password' },
+    { value: 'logout', label: 'Log out', icon: 'logout', dividerBefore: true },
+  ];
+  protected readonly itemOptions: MenuItem[] = [
+    { value: 'open', label: 'Open' },
+    { value: 'share', label: 'Share', icon: 'share', variant: 'accent' },
+    { value: 'archive', label: 'Archive (no permission)', icon: 'archive', disabled: true },
+    { value: 'delete', label: 'Delete', icon: 'delete', variant: 'danger', dividerBefore: true },
+  ];
+  protected readonly shortMenu: MenuItem[] = [
+    { value: 'one', label: 'Option one' },
+    { value: 'two', label: 'Option two' },
   ];
 
   // File input demos.

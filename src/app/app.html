@@ -127,6 +127,68 @@
 
 <section class="overview">
   <div class="overview__head">
+    <h2>Menu</h2>
+    <span class="mat-flag mat-flag--no">Angular Material · No</span>
+  </div>
+  <p class="overview__note">
+    Built on the CDK menu — the primitives Material's own menu uses, without Material's skin. That
+    gives it outside-click and Escape to close, focus returning to the trigger, arrow-key and
+    typeahead navigation, and the <code>menu</code>/<code>menuitem</code> roles for free. The panel
+    is elyui's, tokenized like <code>Badge</code>. Material enters only through
+    <code>ely-icon</code>, when an item or the trigger has an icon.
+  </p>
+
+  <app-code-example label="Basic" [code]="snippets.menuBasic">
+    <ely-menu icon="more_vert" triggerLabel="More actions" [items]="rowActions" />
+  </app-code-example>
+
+  <app-code-example label="Custom trigger and header" [code]="snippets.menuTrigger">
+    <ely-menu [items]="accountActions">
+      <ely-avatar label="Kace Cee" variant="primary" [showLabel]="true" />
+      <strong elyMenuHeader>Kace Cee</strong>
+      <span elyMenuHeader>ID NUMBER: 2021-0001</span>
+    </ely-menu>
+  </app-code-example>
+
+  <app-code-example label="Item options" [code]="snippets.menuItems">
+    <ely-menu icon="more_horiz" triggerLabel="File actions" [items]="itemOptions" />
+  </app-code-example>
+
+  <app-code-example label="Sizes" [code]="snippets.menuSizes">
+    <ely-menu size="xs" icon="menu" [items]="shortMenu">xs</ely-menu>
+    <ely-menu size="sm" icon="menu" [items]="shortMenu">sm</ely-menu>
+    <ely-menu size="md" icon="menu" [items]="shortMenu">md</ely-menu>
+    <ely-menu size="lg" icon="menu" [items]="shortMenu">lg</ely-menu>
+  </app-code-example>
+
+  <app-code-example label="Positions" [code]="snippets.menuPositions">
+    <ely-menu position="below-start" icon="south_east" [items]="shortMenu">below-start</ely-menu>
+    <ely-menu position="below-end" icon="south_west" [items]="shortMenu">below-end</ely-menu>
+    <ely-menu position="above-start" icon="north_east" [items]="shortMenu">above-start</ely-menu>
+    <ely-menu position="above-end" icon="north_west" [items]="shortMenu">above-end</ely-menu>
+  </app-code-example>
+
+  <app-code-example label="Border, focus glow and disabled" [code]="snippets.menuChrome">
+    <ely-menu icon="menu" [items]="shortMenu">bordered</ely-menu>
+    <ely-menu icon="menu" [items]="shortMenu" [hasBorder]="false">seamless</ely-menu>
+    <ely-menu icon="menu" [items]="shortMenu" [hasFocusGlow]="false">no focus glow</ely-menu>
+    <ely-menu icon="menu" [items]="shortMenu" [disabled]="true">disabled</ely-menu>
+  </app-code-example>
+
+  <app-code-example label="Events — (itemSelected) (opened) (closed)" [code]="snippets.menuEvents">
+    <ely-menu
+      icon="more_vert"
+      triggerLabel="More actions"
+      [items]="rowActions"
+      (itemSelected)="onEvent('menu', 'itemSelected', $event)"
+      (opened)="onEvent('menu', 'opened', $event)"
+      (closed)="onEvent('menu', 'closed', $event)" />
+    <span class="event-log">{{ eventLog['menu'] || 'open the menu and pick an item' }}</span>
+  </app-code-example>
+</section>
+
+<section class="overview">
+  <div class="overview__head">
     <h2>Segmented Control</h2>
     <span class="mat-flag mat-flag--no">Angular Material · No</span>
   </div>

@@ -1,0 +1,326 @@
+:host {
+  display: inline-flex;
+}
+
+/* ── Trigger ───────────────────────────────────────────────────────────── */
+
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-trigger.xs {
+  gap: var(--gap-xs);
+  border-radius: var(--border-radius-xs);
+}
+
+.menu-trigger.sm {
+  gap: var(--gap-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.menu-trigger.md {
+  gap: var(--gap-md);
+  border-radius: var(--border-radius-md);
+}
+
+.menu-trigger.lg {
+  gap: var(--gap-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+.menu-trigger:focus-visible {
+  outline: none;
+}
+
+.menu-trigger.glow:focus-visible {
+  outline: 2px solid var(--color-border-primary-idle);
+  outline-offset: 2px;
+}
+
+.menu-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────────── */
+
+/*
+ * min-width and max-width are layout constraints, not design tokens: a menu
+ * narrower than 180px crowds its labels, and one wider than 320px stops
+ * reading as a menu.
+ */
+.menu {
+  min-width: 180px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid var(--color-border-gray-idle);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+  animation: menu-in 120ms ease-out;
+}
+
+/* The CDK focuses the panel itself when it opens by pointer; items carry the focus styling. */
+.menu:focus {
+  outline: none;
+}
+
+/*
+ * Items sit inside the panel's padding, so their radius is the panel's minus
+ * that padding — concentric corners rather than a rounded square in a rounded
+ * square.
+ */
+
+/* Size: xs */
+.menu.xs {
+  padding: var(--gap-xs);
+  border-radius: var(--border-radius-xs);
+  font-size: var(--font-size-xs);
+}
+
+.menu.xs .menu__item,
+.menu.xs .menu__header {
+  padding: var(--padding-xs);
+  gap: var(--gap-xs);
+  line-height: calc(var(--font-size-xs) * 1.4);
+}
+
+.menu.xs .menu__item {
+  border-radius: calc(var(--border-radius-xs) - var(--gap-xs));
+}
+
+.menu.xs .menu__header {
+  margin-bottom: var(--gap-xs);
+}
+
+.menu.xs .menu__divider {
+  margin: var(--gap-xs) 0;
+}
+
+/* Size: sm */
+.menu.sm {
+  padding: var(--gap-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.menu.sm .menu__item,
+.menu.sm .menu__header {
+  padding: var(--padding-sm);
+  gap: var(--gap-sm);
+  line-height: calc(var(--font-size-sm) * 1.4);
+}
+
+.menu.sm .menu__item {
+  border-radius: calc(var(--border-radius-sm) - var(--gap-sm));
+}
+
+.menu.sm .menu__header {
+  margin-bottom: var(--gap-sm);
+}
+
+.menu.sm .menu__divider {
+  margin: var(--gap-sm) 0;
+}
+
+/* Size: md */
+.menu.md {
+  padding: var(--gap-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-md);
+}
+
+.menu.md .menu__item,
+.menu.md .menu__header {
+  padding: var(--padding-md);
+  gap: var(--gap-md);
+  line-height: calc(var(--font-size-md) * 1.4);
+}
+
+.menu.md .menu__item {
+  border-radius: calc(var(--border-radius-md) - var(--gap-md));
+}
+
+.menu.md .menu__header {
+  margin-bottom: var(--gap-md);
+}
+
+.menu.md .menu__divider {
+  margin: var(--gap-md) 0;
+}
+
+/* Size: lg */
+.menu.lg {
+  padding: var(--gap-lg);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+}
+
+.menu.lg .menu__item,
+.menu.lg .menu__header {
+  padding: var(--padding-lg);
+  gap: var(--gap-lg);
+  line-height: calc(var(--font-size-lg) * 1.4);
+}
+
+.menu.lg .menu__item {
+  border-radius: calc(var(--border-radius-lg) - var(--gap-lg));
+}
+
+.menu.lg .menu__header {
+  margin-bottom: var(--gap-lg);
+}
+
+.menu.lg .menu__divider {
+  margin: var(--gap-lg) 0;
+}
+
+.menu.borderless {
+  border: none;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+
+/* Not interactive, so no radius or highlight — just a rule separating it from the items. */
+.menu__header {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--color-border-gray-idle);
+}
+
+/* Nothing projected — no header, and no empty padding where it would be. */
+.menu__header:empty {
+  display: none;
+}
+
+/* ── Divider ───────────────────────────────────────────────────────────── */
+
+.menu__divider {
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--color-border-gray-idle);
+}
+
+/* ── Items ─────────────────────────────────────────────────────────────── */
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu__item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The highlight is the focus indicator, so keyboard focus and hover look the same. */
+.menu__item:focus-visible {
+  outline: none;
+}
+
+/* Variant: Neutral */
+.menu__item.neutral:hover,
+.menu__item.neutral:focus-visible {
+  background: var(--color-bg-gray-idle);
+}
+
+/* Variant: Primary */
+.menu__item.primary {
+  color: var(--color-text-primary-default);
+}
+
+.menu__item.primary:hover,
+.menu__item.primary:focus-visible {
+  background: var(--color-bg-primary-idle);
+}
+
+/* Variant: Accent */
+.menu__item.accent {
+  color: var(--color-text-accent-default);
+}
+
+.menu__item.accent:hover,
+.menu__item.accent:focus-visible {
+  background: var(--color-bg-accent-idle);
+}
+
+/* Variant: Success */
+.menu__item.success {
+  color: var(--color-text-success-default);
+}
+
+.menu__item.success:hover,
+.menu__item.success:focus-visible {
+  background: var(--color-bg-success-idle);
+}
+
+/* Variant: Warning */
+.menu__item.warning {
+  color: var(--color-text-warning-default);
+}
+
+.menu__item.warning:hover,
+.menu__item.warning:focus-visible {
+  background: var(--color-bg-warning-idle);
+}
+
+/* Variant: Danger */
+.menu__item.danger {
+  color: var(--color-text-danger-default);
+}
+
+.menu__item.danger:hover,
+.menu__item.danger:focus-visible {
+  background: var(--color-bg-danger-idle);
+}
+
+/*
+ * The CDK marks a disabled item with aria-disabled rather than the native
+ * attribute, so it stays focusable and discoverable by screen readers.
+ * Opacity rather than a grey text colour, so a variant-coloured icon dims with
+ * its label. The :hover/:focus-visible selectors match the variant rules'
+ * specificity, and being declared later wins the tie.
+ */
+.menu__item[aria-disabled='true'],
+.menu__item[aria-disabled='true']:hover,
+.menu__item[aria-disabled='true']:focus-visible {
+  background: transparent;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}

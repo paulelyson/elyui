@@ -23,6 +23,7 @@ export * from './lib/components/vertical-stepper/vertical-stepper';
 export * from './lib/components/title-section/title-section';
 export * from './lib/components/tooltip/tooltip';
 export * from './lib/components/tooltip/tooltip-panel';
+export * from './lib/components/menu/menu';
 
 // Services
 export * from './lib/services/snackbar.service';
@@ -39,3 +40,4 @@ export * from './lib/models/ui/data-row.model';
 export * from './lib/models/ui/file-input.model';
 export * from './lib/models/ui/tab.model';
 export * from './lib/models/ui/tooltip.model';
+export * from './lib/models/ui/menu.model';

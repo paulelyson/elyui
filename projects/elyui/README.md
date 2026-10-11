@@ -223,7 +223,7 @@ The full token list is short and readable — skim [`styles/elyui.css`](./styles
 `Icon` · `Badge` · `Button` · `Toggle` · `Snackbar` (+ `SnackbarService`) · `SegmentedControl` ·
 `TextInput` (`ely-input`) · `Textarea` · `Dropdown` · `Autocomplete` · `Datepicker` ·
 `DateRangePicker` · `DataRow` · `FileInput` · `Tab` · `Avatar` · `VerticalStepper` · `TitleSection` ·
-`Tooltip`
+`Tooltip` · `Menu`
 
 `Tooltip` is a directive rather than a component, so it goes on any element — elyui's own or plain
 HTML:
@@ -237,6 +237,25 @@ It takes `tooltipPosition` (`above · below · left · right`, flipping automati
 preferred side will not fit), `tooltipSize`, `tooltipVariant`, `tooltipShowDelay`,
 `tooltipHideDelay`, `tooltipHasArrow`, `tooltipHasBorder`, and `tooltipDisabled`. An empty string
 shows nothing, so binding a value that may be blank is safe.
+
+`Menu` is a dropdown of actions on the CDK menu, so outside-click and Escape to close, focus
+return, arrow-key navigation and the ARIA roles come built in. Items are data; whatever you project
+becomes the trigger, and `elyMenuHeader` elements become a header in the panel:
+
+```html
+<ely-menu icon="more_vert" triggerLabel="More actions" [items]="actions" (itemSelected)="onAction($event)" />
+
+<ely-menu [items]="accountActions">
+  <ely-avatar label="Kace Cee" [showLabel]="true" />
+  <strong elyMenuHeader>Kace Cee</strong>
+</ely-menu>
+```
+
+A `MenuItem` is `{ value, label, icon?, variant?, disabled?, dividerBefore? }`, and
+`(itemSelected)` emits the whole item. It also takes `position` (`below-start · below-end ·
+above-start · above-end`, flipping when it will not fit), `size`, `disabled`, `hasBorder` and
+`hasFocusGlow`, and emits `(opened)` and `(closed)`. The trigger is already a `<button>`, so project
+non-interactive content into it — never another button.
 
 Most accept `size` (`xs · sm · md · lg`), `variant` (`neutral · primary · accent · success ·
 warning · danger`), and `hasBorder` for a seamless borderless look. Nothing is forced on you — don't

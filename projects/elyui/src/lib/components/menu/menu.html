@@ -1,0 +1,57 @@
+<!--
+  A real <button>, whatever is projected into it, so the trigger is focusable
+  and announced as a button even when the content is a non-interactive avatar.
+  The CDK sets aria-haspopup and aria-expanded on it.
+-->
+<button
+  type="button"
+  class="menu-trigger"
+  [ngClass]="size"
+  [class.glow]="hasFocusGlow"
+  [disabled]="disabled"
+  [attr.aria-label]="triggerLabel || null"
+  [cdkMenuTriggerFor]="panel"
+  [cdkMenuPosition]="connectedPositions"
+  (cdkMenuOpened)="opened.emit()"
+  (cdkMenuClosed)="closed.emit()"
+>
+  @if (icon) {
+    <ely-icon [name]="icon" [size]="size" variant="neutral" [clickable]="false" />
+  }
+  <ng-content></ng-content>
+</button>
+
+<!--
+  Rendered into a CDK overlay on open. It is still this component's template,
+  so the scoped styles below reach it without any global CSS.
+-->
+<ng-template #panel>
+  <div class="menu" cdkMenu [ngClass]="size" [class.borderless]="!hasBorder">
+    <div class="menu__header">
+      <ng-content select="[elyMenuHeader]"></ng-content>
+    </div>
+    @for (item of items; track item.value) {
+      @if (item.dividerBefore) {
+        <div class="menu__divider" role="separator"></div>
+      }
+      <button
+        type="button"
+        class="menu__item"
+        cdkMenuItem
+        [ngClass]="item.variant ?? 'neutral'"
+        [cdkMenuItemDisabled]="item.disabled ?? false"
+        (cdkMenuItemTriggered)="select(item)"
+      >
+        @if (item.icon) {
+          <ely-icon
+            [name]="item.icon"
+            [size]="size"
+            [variant]="item.variant ?? 'neutral'"
+            [clickable]="false"
+          />
+        }
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </div>
+</ng-template>

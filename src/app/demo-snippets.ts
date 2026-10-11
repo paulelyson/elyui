@@ -704,6 +704,71 @@ import { Tooltip } from '@paulelyson/elyui';
 
 @Component({ imports: [Tooltip], ... })`,
 
+  // ── Menu ──────────────────────────────────────────────────────────────
+  menuBasic: `<!-- icon draws the trigger; triggerLabel names it for screen readers,
+     since an icon on its own has no text. -->
+<ely-menu icon="more_vert" triggerLabel="More actions" [items]="rowActions" />
+
+// In your component:
+rowActions: MenuItem[] = [
+  { value: 'edit', label: 'Edit', icon: 'edit' },
+  { value: 'duplicate', label: 'Duplicate', icon: 'content_copy' },
+  { value: 'delete', label: 'Delete', icon: 'delete', variant: 'danger', dividerBefore: true },
+];`,
+
+  menuTrigger: `<!-- Anything you project becomes the trigger, and elyMenuHeader
+     elements become a header at the top of the panel. The trigger is
+     already a <button>, so project non-interactive content — an avatar
+     without clickable, text, an icon — never another button. -->
+<ely-menu [items]="accountActions">
+  <ely-avatar label="Kace Cee" variant="primary" [showLabel]="true" />
+  <strong elyMenuHeader>Kace Cee</strong>
+  <span elyMenuHeader>ID NUMBER: 2021-0001</span>
+</ely-menu>`,
+
+  menuItems: `<!-- Per item: icon, variant, disabled, and dividerBefore.
+     Disabled items stay focusable so screen readers still find them. -->
+<ely-menu icon="more_horiz" triggerLabel="File actions" [items]="itemOptions" />
+
+itemOptions: MenuItem[] = [
+  { value: 'open', label: 'Open' },
+  { value: 'share', label: 'Share', icon: 'share', variant: 'accent' },
+  { value: 'archive', label: 'Archive (no permission)', icon: 'archive', disabled: true },
+  { value: 'delete', label: 'Delete', icon: 'delete', variant: 'danger', dividerBefore: true },
+];`,
+
+  menuSizes: `<ely-menu size="xs" icon="menu" [items]="shortMenu">xs</ely-menu>
+<ely-menu size="sm" icon="menu" [items]="shortMenu">sm</ely-menu>
+<ely-menu size="md" icon="menu" [items]="shortMenu">md</ely-menu>
+<ely-menu size="lg" icon="menu" [items]="shortMenu">lg</ely-menu>`,
+
+  menuPositions: `<!-- The preferred position. If it will not fit, the panel flips
+     vertically first, then to the other alignment. -->
+<ely-menu position="below-start" icon="south_east" [items]="shortMenu">below-start</ely-menu>
+<ely-menu position="below-end" icon="south_west" [items]="shortMenu">below-end</ely-menu>
+<ely-menu position="above-start" icon="north_east" [items]="shortMenu">above-start</ely-menu>
+<ely-menu position="above-end" icon="north_west" [items]="shortMenu">above-end</ely-menu>`,
+
+  menuChrome: `<ely-menu icon="menu" [items]="shortMenu">bordered</ely-menu>
+<ely-menu icon="menu" [items]="shortMenu" [hasBorder]="false">seamless</ely-menu>
+<ely-menu icon="menu" [items]="shortMenu" [hasFocusGlow]="false">no focus glow</ely-menu>
+<ely-menu icon="menu" [items]="shortMenu" [disabled]="true">disabled</ely-menu>`,
+
+  menuEvents: `<!-- (itemSelected) emits the whole MenuItem. (opened) and (closed)
+     carry no payload. The panel closes itself after a selection. -->
+<ely-menu
+  icon="more_vert"
+  triggerLabel="More actions"
+  [items]="rowActions"
+  (itemSelected)="onItem($event)"
+  (opened)="onOpened()"
+  (closed)="onClosed()" />
+
+// In your component:
+onItem(item: MenuItem): void {
+  console.log(item.value); // 'edit' | 'duplicate' | 'delete'
+}`,
+
   snackbarEvents: `// Snackbar has no @Output() — it is opened imperatively and
 // dismisses itself after \`duration\` ms (default 10000), or when the
 // user clicks its close icon. There is no event to subscribe to.

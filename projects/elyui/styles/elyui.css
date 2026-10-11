@@ -61,6 +61,8 @@
   --color-bg-warning-idle: #ffedd5;
   --color-bg-danger-idle: #fce8e6;
   --color-bg-primary-active: #539364;
+  /* Surfaces that float above the page, e.g. the menu panel */
+  --color-bg-surface: #ffffff;
 
   /* Toggle */
   --color-toggle-track-off: #ccc;
