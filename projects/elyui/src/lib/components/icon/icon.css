@@ -30,34 +30,39 @@ mat-icon.lg {
   aspect-ratio: 1/1;
 }
 
+/*
+ * Variants. Each colour yields to --icon-color when a parent sets it — e.g. a
+ * filled button, where the variant colour would match the background.
+ */
+
 /* Variant: Neutral */
 mat-icon.neutral {
-  color: var(--color-text);
+  color: var(--icon-color, var(--color-text));
 }
 
 /* Variant: Primary */
 mat-icon.primary {
-  color: var(--color-text-primary-default);
+  color: var(--icon-color, var(--color-text-primary-default));
 }
 
 /* Variant: Accent */
 mat-icon.accent {
-  color: var(--color-text-accent-default);
+  color: var(--icon-color, var(--color-text-accent-default));
 }
 
 /* Variant: Success */
 mat-icon.success {
-  color: var(--color-text-success-default);
+  color: var(--icon-color, var(--color-text-success-default));
 }
 
 /* Variant: Warning */
 mat-icon.warning {
-  color: var(--color-text-warning-default);
+  color: var(--icon-color, var(--color-text-warning-default));
 }
 
 /* Variant: Danger */
 mat-icon.danger {
-  color: var(--color-text-danger-default);
+  color: var(--icon-color, var(--color-text-danger-default));
 }
 
 .icon-wrapper.clickable {

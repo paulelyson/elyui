@@ -89,6 +89,8 @@
   background: var(--btn-fg);
   border-color: transparent;
   color: var(--color-text-white);
+  /* The icon takes the button's text colour: its variant colour is this background. */
+  --icon-color: currentColor;
 }
 
 /* Ghost: transparent until hovered */

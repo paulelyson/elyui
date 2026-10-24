@@ -6,12 +6,18 @@
 /*
  * The rail runs the full width; each tab draws its own indicator on top of it.
  * `overflow-x: auto` keeps a long strip usable instead of wrapping it.
+ *
+ * The rail is an inset shadow, not a border. `overflow-x: auto` forces
+ * `overflow-y` to auto as well, and a border sits outside the scroll area, so an
+ * indicator pulled down over it overflowed by 1px and raised a vertical
+ * scrollbar (visible as arrows on Windows). An inset shadow is painted inside the
+ * box, under the tabs, so the indicator covers it without overflowing.
  */
 .tabs {
   display: flex;
   align-items: stretch;
   overflow-x: auto;
-  border-bottom: 1px solid var(--color-border-gray-idle);
+  box-shadow: inset 0 -1px 0 var(--color-border-gray-idle);
 }
 
 .tabs.stretch .tab {
@@ -35,12 +41,8 @@
     color 0.15s,
     border-color 0.15s;
 
-  /*
-   * The indicator sits ON the rail rather than above it — the negative margin
-   * pulls the tab's own 2px border down over the container's 1px one.
-   */
+  /* The indicator sits ON the rail: the tab's 2px border covers the container's 1px inset shadow. */
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
 }
 
 .tab:hover:not(:disabled) {
@@ -117,5 +119,5 @@
   Placed after the size rules so it wins the same-specificity cascade tie.
   ================================ */
 .tabs.borderless {
-  border-bottom-color: transparent;
+  box-shadow: none;
 }

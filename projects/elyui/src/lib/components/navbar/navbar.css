@@ -85,6 +85,8 @@
 
   font-size: var(--navbar-brand-size);
   font-weight: 600;
+  /* Own line-height: an inherited tight one (e.g. Material's 16px body) lets the span's overflow clip descenders. */
+  line-height: 1.5;
   color: var(--navbar-accent);
   text-decoration: none;
   white-space: nowrap;
