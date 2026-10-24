@@ -98,6 +98,13 @@
   white-space: pre-line;
 }
 
+/* Secondary detail (e.g. a schedule): the title's subtitle treatment, a step smaller. */
+.col--text.col--muted {
+  font-size: var(--row-muted-font);
+  font-style: italic;
+  color: var(--color-text-gray-light);
+}
+
 /* ================================
   Actions
   ================================ */
@@ -118,6 +125,7 @@
   --row-header-font: var(--font-size-xs);
   --row-title-font: var(--font-size-sm);
   --row-body-font: var(--font-size-xs);
+  --row-muted-font: var(--font-size-xs);
 }
 
 .row.sm {
@@ -127,6 +135,7 @@
   --row-header-font: var(--font-size-xs);
   --row-title-font: var(--font-size-md);
   --row-body-font: var(--font-size-sm);
+  --row-muted-font: var(--font-size-xs);
 }
 
 .row.md {
@@ -136,6 +145,7 @@
   --row-title-font: var(--font-size-lg);
   --row-header-font: var(--font-size-sm);
   --row-body-font: var(--font-size-md);
+  --row-muted-font: var(--font-size-sm);
 }
 
 .row.lg {
@@ -145,6 +155,7 @@
   --row-header-font: var(--font-size-md);
   --row-title-font: var(--font-size-lg);
   --row-body-font: var(--font-size-md);
+  --row-muted-font: var(--font-size-sm);
 }
 
 /* ================================

@@ -35,6 +35,8 @@ export interface RowColumnConfig {
   /** Relative column width. Defaults to 1. */
   weight?: number;
   variant?: Variant;
+  /** Only for `type: 'text'`. Secondary detail: italic, light grey, a step smaller. */
+  muted?: boolean;
   /** Only for `type: 'action'`. */
   actions?: RowActionConfig[];
 }

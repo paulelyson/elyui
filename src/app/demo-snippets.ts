@@ -121,6 +121,8 @@ columns: RowColumnConfig[] = [
   { id: 2, type: 'title', header: 'Equipment', weight: 2,
     content: 'Laptop — Dell', subtitle: 'SN-004821' },
   { id: 3, type: 'text', header: 'Location', content: 'Lab 2' },
+  // muted: secondary detail — italic, light grey, a step smaller.
+  { id: 6, type: 'text', header: 'Checked', content: 'Mon 9:00 AM', muted: true },
   { id: 4, type: 'badge', header: 'Status', variant: 'success', content: ['Available'] },
   { id: 5, type: 'action', header: '', actions: [
     { name: 'Edit', icon: 'edit' },

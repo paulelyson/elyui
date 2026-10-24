@@ -147,6 +147,7 @@ export class App {
           subtitle: 'SN-004821',
         },
         { id: 3, type: 'text', header: 'Location', content: 'Lab 2' },
+        { id: 6, type: 'text', header: 'Checked', content: 'Mon 9:00 AM', muted: true },
         { id: 4, type: 'badge', header: 'Status', variant: 'success', content: ['Available'] },
         {
           id: 5,
@@ -172,6 +173,7 @@ export class App {
           subtitle: 'SN-001204',
         },
         { id: 3, type: 'text', header: 'Location', content: 'AV Room' },
+        { id: 6, type: 'text', header: 'Checked', content: 'Tue 2:30 PM', muted: true },
         { id: 4, type: 'badge', header: 'Status', variant: 'warning', content: ['Borrowed'] },
         {
           id: 5,

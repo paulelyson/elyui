@@ -31,7 +31,7 @@
       }
 
       @case ('text') {
-        <div class="col col--text">
+        <div class="col col--text" [class.col--muted]="column.muted">
           @for (line of asArray(column.content); track line) {
             <span>{{ line }}</span>
           }
